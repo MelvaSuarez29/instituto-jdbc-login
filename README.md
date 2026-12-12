@@ -223,6 +223,83 @@ SELECT * FROM asignaturas;
 SELECT id, usuario, perfil, estudiante_id FROM usuarios;
 ```
 
+> **Importante:** los `estudiante_id` de las cuentas `ana` y `luis` deben coincidir con los ID reales de Ana y Luis en la tabla `estudiantes`. Si no son 1 y 2, ajustar el `INSERT` de `usuarios`.
+
+## 5. Instalación del driver MySQL Connector/J
+
+1. Descargar **Connector/J** (opción *Platform Independent*) desde <https://dev.mysql.com/downloads/connector/j/> y extraer el `.jar`.
+2. Copiar el archivo a la carpeta `lib/` del proyecto (ej. `lib/mysql-connector-j-8.x.x.jar`).
+3. En IntelliJ IDEA: **File > Project Structure > Libraries > `+` > Java**, seleccionar el `.jar` y confirmar con **OK**.
+
+## 6. Variables de entorno
+
+Para no exponer credenciales en el código, `conectorMysql` lee el usuario y la contraseña de MySQL desde el entorno:
+
+```java
+private String url = "jdbc:mysql://127.0.0.1:3306/instituto";
+private String usuario = System.getenv("MYSQL_USER");
+private String contrasena = System.getenv("MYSQL_PASSWORD");
+```
+
+| Variable | Descripción |
+|---|---|
+| `MYSQL_USER` | Usuario local de MySQL |
+| `MYSQL_PASSWORD` | Contraseña local de MySQL |
+
+**Configuración en IntelliJ IDEA:** `Run > Edit Configurations > (seleccionar Main) > Environment variables` y escribir:
+
+```
+MYSQL_USER=tu_usuario;MYSQL_PASSWORD=tu_contraseña
+```
+
+## 7. Ejecución
+
+1. Iniciar el servidor MySQL y verificar que la base `instituto` esté cargada.
+2. Abrir el proyecto en IntelliJ IDEA y comprobar que el driver está agregado.
+3. Definir `MYSQL_USER` y `MYSQL_PASSWORD` en la configuración de ejecución.
+4. Ejecutar `Main.java` (`Run > Run 'Main'`).
+
+Pantalla inicial:
+
+```
+--- INSTITUTO ---
+1. Iniciar sesion | 2. Salir
+```
+
+## 8. Cuentas de prueba
+
+Todas son **ficticias** y solo sirven para pruebas locales.
+
+| Usuario | Contraseña | Perfil | Estudiante asociado |
+|---|---|---|---|
+| `ana` | `ana123` | ESTUDIANTE | Ana |
+| `luis` | `luis123` | ESTUDIANTE | Luis |
+| `profesor` | `profe123` | PROFESOR | — |
+
+```sql
+INSERT INTO usuarios (usuario, contrasena, perfil, estudiante_id)
+VALUES ('ana',      SHA2('ana123',256),   'ESTUDIANTE', 1),
+       ('luis',     SHA2('luis123',256),  'ESTUDIANTE', 2),
+       ('profesor', SHA2('profe123',256), 'PROFESOR',   NULL);
+```
+
+## 9. Permisos por perfil
+
+| Operación | ESTUDIANTE | PROFESOR |
+|---|:---:|:---:|
+| Consultar **sus propias** notas | ✅ | ❌ |
+| Consultar estudiantes | ❌ | ✅ |
+| Consultar asignaturas | ❌ | ✅ |
+| Registrar notas | ❌ | ✅ |
+| Consultar **todas** las notas | ❌ | ✅ |
+| Cerrar sesión | ✅ | ✅ |
+
+Reglas de diseño:
+
+- El filtro de `consultarMisNotas` usa el **ID de la sesión** (`usuario.getEstudianteId()`); nunca se pide un ID al estudiante.
+- El profesor que registra la nota se obtiene de la **sesión** (`usuario.getId()`); no se selecciona por teclado.
+- Cada método del DAO valida el perfil y responde `Acceso denegado` si no corresponde.
+
 ---
 > ***Autor:** Melva Suarez*  
 > ***Link repositorio:** [Instituto](https://github.com/MelvaSuarez29/instituto-jdbc-login.git)*   
