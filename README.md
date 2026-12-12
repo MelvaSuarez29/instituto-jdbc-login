@@ -12,6 +12,22 @@
 
 > Toda la aplicación se ejecuta en consola con `Scanner`. No tiene interfaz gráfica, web ni móvil.
 
+## Tabla de contenido
+
+1. [Descripción y alcance](#1-descripción-y-alcance)
+2. [Requisitos](#2-requisitos)
+3. [Estructura del proyecto](#3-estructura-del-proyecto)
+4. [Base de datos](#4-base-de-datos)
+5. [Instalación del driver MySQL Connector/J](#5-instalación-del-driver-mysql-connectorj)
+6. [Variables de entorno](#6-variables-de-entorno)
+7. [Ejecución](#7-ejecución)
+8. [Cuentas de prueba](#8-cuentas-de-prueba)
+9. [Permisos por perfil](#9-permisos-por-perfil)
+10. [Resultados de las pruebas](#10-resultados-de-las-pruebas)
+11. [Seguridad](#11-seguridad)
+12. [Solución de problemas](#12-solución-de-problemas)
+13. [Publicación en GitHub](#13-publicación-en-github)
+
 ## 1. Descripción y alcance
 
 Este proyecto amplía el sistema **Instituto** de los talleres anteriores (estudiantes y asignaturas) con:
@@ -64,10 +80,9 @@ Instituto/
 
 ## 3.1 Diagrama de clases
 ## 📐 Arquitectura y Diagrama UML
-
-> A continuación se presenta el diagrama de clases que modela la arquitectura del sistema.   
+   
 > El diseño sigue un patrón por capas para separar las responsabilidades:  
-> Diagrama [Instituto](diagram/Diagrama_instituto.png)
+> Diagrama [Instituto](schemas/Diagrama_instituto.png)
 
 ```mermaid
 classDiagram
@@ -231,6 +246,8 @@ SELECT id, usuario, perfil, estudiante_id FROM usuarios;
 2. Copiar el archivo a la carpeta `lib/` del proyecto (ej. `lib/mysql-connector-j-8.x.x.jar`).
 3. En IntelliJ IDEA: **File > Project Structure > Libraries > `+` > Java**, seleccionar el `.jar` y confirmar con **OK**.
 
+> El `.jar` no se sube al repositorio (`lib/*.jar` está en `.gitignore`). Quien clone el proyecto debe descargar el driver y agregarlo como se indica arriba.
+
 ## 6. Variables de entorno
 
 Para no exponer credenciales en el código, `conectorMysql` lee el usuario y la contraseña de MySQL desde el entorno:
@@ -251,7 +268,6 @@ private String contrasena = System.getenv("MYSQL_PASSWORD");
 ```
 MYSQL_USER=tu_usuario;MYSQL_PASSWORD=tu_contraseña
 ```
-
 ## 7. Ejecución
 
 1. Iniciar el servidor MySQL y verificar que la base `instituto` esté cargada.
@@ -265,7 +281,6 @@ Pantalla inicial:
 --- INSTITUTO ---
 1. Iniciar sesion | 2. Salir
 ```
-
 ## 8. Cuentas de prueba
 
 Todas son **ficticias** y solo sirven para pruebas locales.
@@ -300,9 +315,74 @@ Reglas de diseño:
 - El profesor que registra la nota se obtiene de la **sesión** (`usuario.getId()`); no se selecciona por teclado.
 - Cada método del DAO valida el perfil y responde `Acceso denegado` si no corresponde.
 
+### Menús
+
+```
+ESTUDIANTE: ana
+1. Mis notas | 2. Cerrar sesion
+```
+
+```
+PROFESOR: profesor
+1. Estudiantes | 2. Asignaturas
+3. Registrar nota | 4. Ver notas | 5. Salir
+```
+
+## 10. Resultados de las pruebas
+
+**Escenario base:** iniciar sesión como `profesor / profe123`, registrar **9.50** para Ana y **8.00** para Luis en *Programación Orientada a Objetos* (con los ID reales), consultar todas las notas, cerrar sesión e ingresar como `ana / ana123`.
+
+Salida esperada para Ana (la nota de Luis **no** debe aparecer):
+
+```
+ESTUDIANTE: ana
+1. Mis notas | 2. Cerrar sesion
+1
+Programacion Orientada a Objetos | 9.5
+```
+
+### Lista de verificación
+
+| # | Prueba | Resultado esperado | Estado |
+|---|---|---|:---:|
+| 1 | Usuario o contraseña incorrectos | Mensaje `Credenciales incorrectas`; no se accede a ningún menú | ☐ |
+| 2 | Profesor inserta y consulta notas | Registra las notas de Ana y Luis y las ve todas | ☐ |
+| 3 | Ana y Luis consultan sus notas | Cada uno ve únicamente las suyas | ☐ |
+| 4 | Nota `-1`, `11` o `NaN` | Rechazada con `Calificacion incorrecta` | ☐ |
+| 5 | ID de estudiante o asignatura inexistente | MySQL rechaza la inserción por clave foránea | ☐ |
+| 6 | Nota duplicada (mismo estudiante y asignatura) | MySQL rechaza la segunda inserción (`UNIQUE`) | ☐ |
+| 7 | Entrada no numérica en el menú | Mensaje `Ingrese un numero valido` y el menú continúa | ☐ |
+| 8 | Cerrar sesión | Vuelve al menú inicial y permite ingresar con otro perfil | ☐ |
+| 9 | Persistencia | Tras cerrar y volver a ejecutar Java, `SELECT * FROM notas;` conserva los datos | ☐ |
+
+## Evidencia
+## 11. Segurida
+
+- **Consultas parametrizadas:** todas las consultas con datos del usuario usan `PreparedStatement`, sin concatenar valores en el SQL (previene inyección SQL).
+- **Contraseñas con hash:** se guardan con `SHA2(...,256)` y la comparación se hace en la base de datos. `Usuario` representa la sesión y **no contiene la contraseña**.
+- **Credenciales fuera del código:** se leen desde variables de entorno.
+- **Recursos JDBC:** `try-with-resources` cierra conexiones, sentencias y resultados aunque ocurra un error.
+- **Validación en dos capas:** la nota se valida en Java (`0 ≤ nota ≤ 10`, lo que también rechaza `NaN`) y en MySQL con `CHECK`.
+
+>`SHA2` es una **simplificación didáctica**. En un sistema real se debe usar **Argon2id, bcrypt o PBKDF2 con salt**. No utilizar datos ni contraseñas reales.
+
+## 12. Solución de problemas
+
+| Mensaje | Causa probable | Qué revisar |
+|---|---|---|
+| `No suitable driver` | Falta el driver | Agregar Connector/J en *File > Project Structure > Libraries* |
+| `Access denied for user` | Credenciales incorrectas | Revisar `MYSQL_USER` y `MYSQL_PASSWORD` en la configuración de ejecución |
+| `Communications link failure` | Servidor apagado o puerto distinto | Iniciar MySQL y comprobar el puerto 3306 |
+| `Unknown database 'instituto'` | Base de datos no creada | Crear la base y ejecutar `sql/instituto.sql` |
+| `Table 'instituto.usuarios' doesn't exist` | Script SQL no ejecutado | Ejecutar `sql/instituto.sql` en phpMyAdmin |
+| Siempre aparece `Credenciales incorrectas` | Cuentas no cargadas o contraseña mal escrita | Verificar `SELECT * FROM usuarios;` y los datos de [cuentas de prueba](#8-cuentas-de-prueba) |
+| Las restricciones `CHECK` no se aplican | MySQL anterior a 8.0.16 | Actualizar a MySQL 8.0.16 o posterior |
+| `Duplicate entry` al registrar una nota | Ya existe una nota para ese estudiante y asignatura | Es el comportamiento esperado de `UNIQUE (estudiante_id, asignatura_id)` |
+| `Cannot add or update a child row` | ID de estudiante o asignatura inexistente | Consultar los ID reales con las opciones 1 y 2 del menú del profesor |
+| Las variables de entorno llegan `null` | No se definieron en la configuración de ejecución | `Run > Edit Configurations > Environment variables` |
+
 ---
 > ***Autor:** Melva Suarez*  
 > ***Link repositorio:** [Instituto](https://github.com/MelvaSuarez29/instituto-jdbc-login.git)*   
-> El siguiente proyecto se realizó con fines académicos e implementa autenticación por usuario y contraseña, autorización por perfil (estudiante y profesor) y registro de calificaciones en consola con Java, JDBC y MySQL. 
-> No incluye datos ni credenciales reales. 
-> El promedio anterior de los estudiantes no se actualiza en este taller.
+> El siguiente proyecto se realizó con fines académicos e implementa autenticación por usuario y contraseña, autorización por perfil (estudiante y profesor) y registro de calificaciones en consola con Java, JDBC y MySQL. No incluye datos ni credenciales reales. El promedio
+> anterior de los estudiantes no se actualiza en este taller.
