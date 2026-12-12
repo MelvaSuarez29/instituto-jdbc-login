@@ -12,6 +12,22 @@
 
 > Toda la aplicación se ejecuta en consola con `Scanner`. No tiene interfaz gráfica, web ni móvil.
 
+---
+## Tabla de contenido
+
+1. [Descripción y alcance](#1-descripción-y-alcance)
+2. [Requisitos](#2-requisitos)
+3. [Estructura del proyecto](#3-estructura-del-proyecto)
+4. [Base de datos](#4-base-de-datos)
+5. [Instalación del driver MySQL Connector/J](#5-instalación-del-driver-mysql-connectorj)
+6. [Variables de entorno](#6-variables-de-entorno)
+7. [Ejecución](#7-ejecución)
+8. [Cuentas de prueba](#8-cuentas-de-prueba)
+9. [Permisos por perfil](#9-permisos-por-perfil)
+10. [Resultados de las pruebas](#10-resultados-de-las-pruebas)
+11. [Seguridad](#11-seguridad)
+12. [Solución de problemas](#12-solución-de-problemas)
+13. [Publicación en GitHub](#13-publicación-en-github)
 
 ## 1. Descripción y alcance
 
@@ -68,7 +84,7 @@ Instituto/
 
 > A continuación se presenta el diagrama de clases que modela la arquitectura del sistema.   
 > El diseño sigue un patrón por capas para separar las responsabilidades:  
-> Diagrama [Instituto](schemas/Diagrama_instituto.png)
+> Diagrama [Instituto](diagram/Diagrama_instituto.png)
 
 ```mermaid
 classDiagram
@@ -223,8 +239,51 @@ SELECT * FROM estudiantes;
 SELECT * FROM asignaturas;
 SELECT id, usuario, perfil, estudiante_id FROM usuarios;
 ```
-
 > **Importante:** los `estudiante_id` de las cuentas `ana` y `luis` deben coincidir con los ID reales de Ana y Luis en la tabla `estudiantes`. Si no son 1 y 2, ajustar el `INSERT` de `usuarios`.
+
+## 5. Instalación del driver MySQL Connector/J
+
+1. Descargar **Connector/J** (opción *Platform Independent*) desde <https://dev.mysql.com/downloads/connector/j/> y extraer el `.jar`.
+2. Copiar el archivo a la carpeta `lib/` del proyecto (ej. `lib/mysql-connector-j-8.x.x.jar`).
+3. En IntelliJ IDEA: **File > Project Structure > Libraries > `+` > Java**, seleccionar el `.jar` y confirmar con **OK**.
+
+
+## 6. Variables de entorno
+
+Para no exponer credenciales en el código, `conectorMysql` lee el usuario y la contraseña de MySQL desde el entorno:
+
+```java
+private String url = "jdbc:mysql://127.0.0.1:3306/instituto";
+private String usuario = System.getenv("MYSQL_USER");
+private String contrasena = System.getenv("MYSQL_PASSWORD");
+```
+
+| Variable | Descripción |
+|---|---|
+| `MYSQL_USER` | Usuario local de MySQL |
+| `MYSQL_PASSWORD` | Contraseña local de MySQL |
+
+**Configuración en IntelliJ IDEA:** `Run > Edit Configurations > (seleccionar Main) > Environment variables` y escribir:
+
+```
+MYSQL_USER=tu_usuario;MYSQL_PASSWORD=tu_contraseña
+```
+
+## 7. Ejecución
+
+1. Iniciar el servidor MySQL y verificar que la base `instituto` esté cargada.
+2. Abrir el proyecto en IntelliJ IDEA y comprobar que el driver está agregado.
+3. Definir `MYSQL_USER` y `MYSQL_PASSWORD` en la configuración de ejecución.
+4. Ejecutar `Main.java` (`Run > Run 'Main'`).
+
+Pantalla inicial:
+
+```
+--- INSTITUTO ---
+1. Iniciar sesion | 2. Salir
+```
+
+Se recomienda verificar primero la conexión con el `Main` anterior, antes de probar el login.
 
 ---
 > ***Autor:** Melva Suarez*  
