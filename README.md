@@ -10,7 +10,8 @@
 > **Lenguaje:** Java (JDK 21 o superior · probado en JDK 21)  
 > **Tecnologías:** Java · JDBC · MySQL 8 · IntelliJ IDEA
 
-> Toda la aplicación se ejecuta en consola con `Scanner`. No tiene interfaz gráfica, web ni móvil.
+> Toda la aplicación se ejecuta en consola con `Scanner`. 
+> No tiene interfaz gráfica.
 
 ## Tabla de contenido
 
@@ -21,13 +22,12 @@
 5. [Instalación del driver MySQL Connector/J](#5-instalación-del-driver-mysql-connectorj)
 6. [Variables de entorno](#6-variables-de-entorno)
 7. [Ejecución](#7-ejecución)
-    - [7.1 Instalar las herramientas](#71-instalar-las-herramientas)
-    - [7.2 Clonar el repositorio](#72-clonar-el-repositorio)
-    - [7.3 Preparar la base de datos](#73-preparar-la-base-de-datos)
-    - [7.4 Agregar el driver](#74-agregar-el-driver)
-    - [7.5 Ejecutar con IntelliJ IDEA](#75-ejecutar-con-intellij-idea)
-    - [7.6 Ejecutar desde la terminal](#76-ejecutar-desde-la-terminal-windows-macos-y-linux)
-    - [7.7 Uso de la aplicación](#77-uso-de-la-aplicación)
+    - [7.1 Clonar el repositorio](#72-clonar-el-repositorio)
+    - [7.2 Preparar la base de datos](#73-preparar-la-base-de-datos)
+    - [7.3 Agregar el driver](#74-agregar-el-driver)
+    - [7.4 Ejecutar con IntelliJ IDEA](#75-ejecutar-con-intellij-idea)
+    - [7.5 Ejecutar desde la terminal](#76-ejecutar-desde-la-terminal-windows-macos-y-linux)
+    - [7.6 Uso de la aplicación](#77-uso-de-la-aplicación)
 8. [Cuentas de prueba](#8-cuentas-de-prueba)
 9. [Permisos por perfil](#9-permisos-por-perfil)
 10. [Resultados de las pruebas](#10-resultados-de-las-pruebas)
@@ -43,7 +43,9 @@ Este proyecto amplía el sistema **Instituto** de los talleres anteriores (estud
 - **Registro de calificaciones:** una nota sobre 10 por estudiante y asignatura.
 - **Cierre de sesión:** ambos perfiles pueden cerrar sesión e ingresar con otra cuenta.
 
-Se conservan las clases `Estudiante`, `Asignatura` y sus DAO. Los métodos `consultarEstudiantes()` y `consultarAsignaturas()` siguen disponibles. Existe una única clase de conexión (`conectorMysql`).
+Se conservan las clases `Estudiante`, `Asignatura` y sus DAO. 
+Los métodos `consultarEstudiantes()` y `consultarAsignaturas()` siguen disponibles. 
+Existe una única clase de conexión (`conectorMysql`).
 
 ## 2. Requisitos
 
@@ -62,7 +64,7 @@ Se conservan las clases `Estudiante`, `Asignatura` y sus DAO. Los métodos `cons
 Instituto/
 ├── evidencias/
 │   └── (capturas de las pruebas)
-├── schemas/
+├── diagram/
 │   └── Diagrama_instituto.png
 ├── sql/
 │   └── instituto.sql
@@ -245,7 +247,9 @@ SELECT * FROM asignaturas;
 SELECT id, usuario, perfil, estudiante_id FROM usuarios;
 ```
 
-> **Importante:** los `estudiante_id` de las cuentas `ana` y `luis` deben coincidir con los ID reales de Ana y Luis en la tabla `estudiantes`. Si no son 1 y 2, ajustar el `INSERT` de `usuarios`.
+> **Nota:** 
+> los `estudiante_id` de las cuentas `ana` y `luis` deben coincidir con los ID reales de Ana y Luis en la tabla `estudiantes`. 
+> Si no son 1 y 2, ajustar el `INSERT` de `usuarios`.
 
 La carga también puede hacerse desde la terminal; ver [7.3 Preparar la base de datos](#73-preparar-la-base-de-datos).
 
@@ -286,26 +290,7 @@ Para definirlas desde la terminal de cada sistema operativo, ver [7.6](#76-ejecu
 
 Esta sección explica cómo obtener el proyecto desde el repositorio y ejecutarlo en **Windows, macOS y Linux**.
 
-### 7.1 Instalar las herramientas
-
-Se necesitan **Git**, **JDK 21 o superior** y **MySQL 8.0.16 o posterior**. Si ya los tienes, verifica las versiones:
-
-```
-git --version
-java -version
-javac -version
-mysql --version
-```
-
-| Herramienta | Windows | macOS | Linux (Debian/Ubuntu) |
-|---|---|---|---|
-| **Git** | [git-scm.com/download/win](https://git-scm.com/download/win) o `winget install Git.Git` | `brew install git` | `sudo apt install git` |
-| **JDK 21** | [adoptium.net](https://adoptium.net/) o `winget install EclipseAdoptium.Temurin.21.JDK` | `brew install --cask temurin@21` | `sudo apt install openjdk-21-jdk` |
-| **MySQL 8** | [MySQL Installer](https://dev.mysql.com/downloads/installer/) | `brew install mysql` y luego `brew services start mysql` | `sudo apt install mysql-server` y luego `sudo systemctl start mysql` |
-
-> En Windows, después de instalar, cerrar y volver a abrir la terminal para que se reconozcan `java`, `javac` y `git`. Los comandos `brew` requieren [Homebrew](https://brew.sh/). En otras distribuciones de Linux, usar su gestor de paquetes (`dnf`, `pacman`, etc.).
-
-### 7.2 Clonar el repositorio
+### 7.1 Clonar el repositorio
 
 Funciona igual en los tres sistemas (en Windows, usar PowerShell, CMD o Git Bash):
 
@@ -314,7 +299,7 @@ git clone https://github.com/MelvaSuarez29/instituto-jdbc-login.git
 cd instituto-jdbc-login
 ```
 
-### 7.3 Preparar la base de datos
+### 7.2 Preparar la base de datos
 
 **Opción A: phpMyAdmin.** Seguir los pasos de [Cómo cargar el script](#cómo-cargar-el-script).
 
@@ -325,8 +310,6 @@ mysql -u TU_USUARIO -p -e "CREATE DATABASE IF NOT EXISTS instituto CHARACTER SET
 mysql -u TU_USUARIO -p instituto < sql/instituto.sql
 ```
 
-> En Windows con **CMD** o **Git Bash** el símbolo `<` funciona. En **PowerShell** no está permitido; usar:
- 
 ```
 cmd /c "mysql -u TU_USUARIO -p instituto < sql/instituto.sql"
 ```
@@ -339,7 +322,7 @@ mysql -u TU_USUARIO -p -e "USE instituto; SELECT id, usuario, perfil, estudiante
 
 Ejecutar el script **una sola vez**: repetirlo puede generar errores de claves duplicadas.
 
-### 7.4 Agregar el driver
+### 7.3 Agregar el driver
 
 Descargar el `.jar` de MySQL Connector/J (ver [sección 5](#5-instalación-del-driver-mysql-connectorj)) y dejarlo en la carpeta `lib/` del proyecto:
 
@@ -349,7 +332,7 @@ instituto-jdbc-login/
     └── mysql-connector-j-8.x.x.jar
 ```
 
-### 7.5 Ejecutar con IntelliJ IDEA
+### 7.4 Ejecutar con IntelliJ IDEA
 
 Funciona igual en Windows, macOS y Linux.
 
@@ -360,61 +343,66 @@ Funciona igual en Windows, macOS y Linux.
 5. Abrir `src/Main.java`, ejecutarlo una vez (`Run > Run 'Main'`) para que se cree la configuración y luego ir a **Run > Edit Configurations > Environment variables** para escribir `MYSQL_USER=tu_usuario;MYSQL_PASSWORD=tu_contraseña`.
 6. Ejecutar de nuevo con `Run > Run 'Main'`. La interacción ocurre en la ventana **Run** de IntelliJ.
 
-### 7.6 Ejecutar desde la terminal (Windows, macOS y Linux)
+### 7.5 Ejecutar desde la terminal (Windows, macOS y Linux)
 
 Los comandos se ejecutan desde la **raíz del proyecto** (donde están `src/` y `lib/`). Hay tres pasos: definir las variables de entorno, compilar y ejecutar.
 
-#### Linux y macOS (bash o zsh)
+### Linux y macOS (bash o zsh)
 
+**1. Variables de entorno (solo para esta sesión de terminal)**
 ```
-# 1. Variables de entorno (solo para esta sesión de terminal)
 export MYSQL_USER=tu_usuario
 export MYSQL_PASSWORD=tu_contraseña
-
-# 2. Compilar
+```
+**2. Compilar**
+```
 mkdir -p out
 javac -cp "lib/*" -d out $(find src -name "*.java")
-
-# 3. Ejecutar
+```
+**3. Ejecutar**
+```
 java -cp "out:lib/*" Main
 ```
 
-#### Windows (PowerShell)
+### Windows (PowerShell)
 
+**1. Variables de entorno (solo para esta sesión de terminal)**
 ```
-# 1. Variables de entorno (solo para esta sesión de terminal)
 $env:MYSQL_USER = "tu_usuario"
 $env:MYSQL_PASSWORD = "tu_contraseña"
-
-# 2. Compilar
+```
+**2. Compilar**
+```
 New-Item -ItemType Directory -Force out | Out-Null
 javac -cp "lib/*" -d out (Get-ChildItem -Recurse src -Filter *.java).FullName
-
-# 3. Ejecutar
+```
+**3. Ejecutar**
+```
 java -cp "out;lib/*" Main
 ```
 
 #### Windows (CMD)
 
+**1. Variables de entorno**
 ```
-1. Variables de entorno (solo para esta sesión de terminal)
 set MYSQL_USER=tu_usuario
 set MYSQL_PASSWORD=tu_contraseña
-
-2. Compilar
+```
+**2. Compilar**
+```
 mkdir out
 dir /s /b src\*.java > fuentes.txt
 javac -cp "lib/*" -d out @fuentes.txt
-
-3. Ejecutar
+```
+**3. Ejecutar**
+```
 java -cp "out;lib/*" Main
 ```
+**Diferencia entre sistemas:** el separador del classpath es `:` en Linux y macOS, y `;` en Windows. El archivo temporal `fuentes.txt` puede borrarse después de compilar.
 
-> **Diferencia entre sistemas:** el separador del classpath es `:` en Linux y macOS, y `;` en Windows. El archivo temporal `fuentes.txt` puede borrarse después de compilar.
->
 > Si las variables de entorno no están definidas, aparecerá un error de conexión (ver [Solución de problemas](#12-solución-de-problemas)). Las carpetas `out/` y los `.jar` están excluidos por `.gitignore`.
 
-### 7.7 Uso de la aplicación
+### 7.6 Uso de la aplicación
 
 Al iniciar, se muestra el menú principal:
 
@@ -493,15 +481,17 @@ Programacion Orientada a Objetos | 9.5
 
 | # | Prueba | Resultado esperado | Estado |
 |---|---|---|:---:|
-| 1 | Usuario o contraseña incorrectos | Mensaje `Credenciales incorrectas`; no se accede a ningún menú | ☐ |
-| 2 | Profesor inserta y consulta notas | Registra las notas de Ana y Luis y las ve todas | ☐ |
-| 3 | Ana y Luis consultan sus notas | Cada uno ve únicamente las suyas | ☐ |
-| 4 | Nota `-1`, `11` o `NaN` | Rechazada con `Calificacion incorrecta` | ☐ |
-| 5 | ID de estudiante o asignatura inexistente | MySQL rechaza la inserción por clave foránea | ☐ |
-| 6 | Nota duplicada (mismo estudiante y asignatura) | MySQL rechaza la segunda inserción (`UNIQUE`) | ☐ |
-| 7 | Entrada no numérica en el menú | Mensaje `Ingrese un numero valido` y el menú continúa | ☐ |
-| 8 | Cerrar sesión | Vuelve al menú inicial y permite ingresar con otro perfil | ☐ |
-| 9 | Persistencia | Tras cerrar y volver a ejecutar Java, `SELECT * FROM notas;` conserva los datos | ☐ |
+| 1 | Usuario o contraseña incorrectos | Mensaje `Credenciales incorrectas`; no se accede a ningún menú | [✔️ Ver captura](evidencias/01_login_error.jpg) |
+| 2 | Profesor lista estudiantes y asignaturas | El sistema muestra las tablas correctamente con sus IDs y datos | [✔️ Ver captura](evidencias/02_lista_estudiantes_asignaturas.jpg) |
+| 3 | Profesor inserta nota | Registra la nota exitosamente y confirma con `Notas registradas: 1` | [✔️ Ver captura](evidencias/03_registro_nota.png) |
+| 4 | Profesor consulta notas | Visualiza la lista completa de todas las notas del sistema | [✔️ Ver captura](evidencias/04_consultar_notas.png) |
+| 5 | Ana y Luis consultan sus notas | Cada uno ve únicamente sus propias notas, sin acceso a las del otro | [✔️ Ver captura](evidencias/05_estudiante_consulta_nota.png) |
+| 6 | Nota `-1`, `11` o `NaN` | Rechazada con el mensaje `Calificación incorrecta` | [✔️ Ver captura](evidencias/06_nota_invalida.png) |
+| 7 | ID de estudiante o asignatura inexistente | MySQL rechaza la inserción por clave foránea (Foreign Key) | [✔️ Ver captura](evidencias/07_ID_estudiante_inexistente.png) |
+| 8 | Nota duplicada (mismo estudiante y asignatura) | MySQL rechaza la segunda inserción por restricción `UNIQUE` | [✔️ Ver captura](evidencias/08_nota_duplicada.png) |
+| 9 | Entrada no numérica en el menú | Mensaje `Ingrese un número válido` y el menú continúa sin cerrarse | [✔️ Ver captura](evidencias/09_entrada_no_numerica.png) |
+| 10 | Cerrar sesión | Vuelve al menú inicial y permite ingresar con otro perfil | [✔️ Ver captura](evidencias/10_cerrar_sesion.png) |
+| 11 | Persistencia | Tras cerrar y volver a ejecutar Java, `SELECT * FROM notas;` conserva los datos | [✔️ Ver captura](evidencias/11_persistencia_mysql.png) |
 
 ### Evidencia
 
@@ -613,13 +603,6 @@ Las filas registradas siguen presentes después de cerrar y volver a ejecutar la
 | `Table 'instituto.usuarios' doesn't exist` | Script SQL no ejecutado | Ejecutar `sql/instituto.sql` en phpMyAdmin o con `mysql` |
 | Siempre aparece `Credenciales incorrectas` | Cuentas no cargadas o contraseña mal escrita | Verificar `SELECT * FROM usuarios;` y los datos de [cuentas de prueba](#8-cuentas-de-prueba) |
 | Las restricciones `CHECK` no se aplican | MySQL anterior a 8.0.16 | Actualizar a MySQL 8.0.16 o posterior |
-| `Duplicate entry` al registrar una nota | Ya existe una nota para ese estudiante y asignatura | Es el comportamiento esperado de `UNIQUE (estudiante_id, asignatura_id)` |
-| `Cannot add or update a child row` | ID de estudiante o asignatura inexistente | Consultar los ID reales con las opciones 1 y 2 del menú del profesor |
-| Las variables de entorno llegan `null` | No se definieron en la configuración de ejecución o en la terminal | Ver [sección 6](#6-variables-de-entorno) y [7.6](#76-ejecutar-desde-la-terminal-windows-macos-y-linux) |
-| `Error: Could not find or load main class Main` | Classpath mal escrito o se ejecuta fuera de la raíz del proyecto | Ejecutar desde la raíz y usar `:` (Linux/macOS) o `;` (Windows) en `-cp` |
-| `javac` o `java` no se reconoce como comando | JDK no instalado o fuera del `PATH` | Instalar JDK 21 y reabrir la terminal; verificar con `javac -version` |
-| `UnsupportedClassVersionError` | Se ejecuta con una versión de Java anterior a la usada al compilar | Usar JDK 21 o superior tanto en `javac` como en `java` |
-| `git` no se reconoce como comando | Git no instalado | Instalar Git (ver [7.1](#71-instalar-las-herramientas)) |
 
 ---
 > ***Autor:** Melva Suarez*  
