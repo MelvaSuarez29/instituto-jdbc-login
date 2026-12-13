@@ -10,7 +10,7 @@
 > **Lenguaje:** Java (JDK 21 o superior · probado en JDK 21)  
 > **Tecnologías:** Java · JDBC · MySQL 8 · IntelliJ IDEA
 
-> Toda la aplicación se ejecuta en consola con `Scanner`. 
+> Toda la aplicación se ejecuta en consola con `Scanner`.
 > No tiene interfaz gráfica.
 
 ## Tabla de contenido
@@ -22,12 +22,12 @@
 5. [Instalación del driver MySQL Connector/J](#5-instalación-del-driver-mysql-connectorj)
 6. [Variables de entorno](#6-variables-de-entorno)
 7. [Ejecución](#7-ejecución)
-    - [7.1 Clonar el repositorio](#72-clonar-el-repositorio)
-    - [7.2 Preparar la base de datos](#73-preparar-la-base-de-datos)
-    - [7.3 Agregar el driver](#74-agregar-el-driver)
-    - [7.4 Ejecutar con IntelliJ IDEA](#75-ejecutar-con-intellij-idea)
-    - [7.5 Ejecutar desde la terminal](#76-ejecutar-desde-la-terminal-windows-macos-y-linux)
-    - [7.6 Uso de la aplicación](#77-uso-de-la-aplicación)
+   - [7.1 Clonar el repositorio](#71-clonar-el-repositorio)
+   - [7.2 Preparar la base de datos](#72-preparar-la-base-de-datos)
+   - [7.3 Agregar el driver](#73-agregar-el-driver)
+   - [7.4 Ejecutar con IntelliJ IDEA](#74-ejecutar-con-intellij-idea)
+   - [7.5 Ejecutar desde la terminal](#75-ejecutar-desde-la-terminal-windows-macos-y-linux)
+   - [7.6 Uso de la aplicación](#76-uso-de-la-aplicación)
 8. [Cuentas de prueba](#8-cuentas-de-prueba)
 9. [Permisos por perfil](#9-permisos-por-perfil)
 10. [Resultados de las pruebas](#10-resultados-de-las-pruebas)
@@ -43,8 +43,8 @@ Este proyecto amplía el sistema **Instituto** de los talleres anteriores (estud
 - **Registro de calificaciones:** una nota sobre 10 por estudiante y asignatura.
 - **Cierre de sesión:** ambos perfiles pueden cerrar sesión e ingresar con otra cuenta.
 
-Se conservan las clases `Estudiante`, `Asignatura` y sus DAO. 
-Los métodos `consultarEstudiantes()` y `consultarAsignaturas()` siguen disponibles. 
+Se conservan las clases `Estudiante`, `Asignatura` y sus DAO.
+Los métodos `consultarEstudiantes()` y `consultarAsignaturas()` siguen disponibles.
 Existe una única clase de conexión (`conectorMysql`).
 
 ## 2. Requisitos
@@ -257,11 +257,11 @@ SELECT * FROM asignaturas;
 SELECT id, usuario, perfil, estudiante_id FROM usuarios;
 ```
 
-> **Nota:** 
-> los `estudiante_id` de las cuentas `ana` y `luis` deben coincidir con los ID reales de Ana y Luis en la tabla `estudiantes`. 
+> **Nota:**
+> los `estudiante_id` de las cuentas `ana` y `luis` deben coincidir con los ID reales de Ana y Luis en la tabla `estudiantes`.
 > Si no son 1 y 2, ajustar el `INSERT` de `usuarios`.
 
-La carga también puede hacerse desde la terminal; ver [7.3 Preparar la base de datos](#73-preparar-la-base-de-datos).
+La carga también puede hacerse desde la terminal; ver [7.2 Preparar la base de datos](#72-preparar-la-base-de-datos).
 
 ## 5. Instalación del driver MySQL Connector/J
 
@@ -292,7 +292,7 @@ private String contrasena = System.getenv("MYSQL_PASSWORD");
 MYSQL_USER=tu_usuario;MYSQL_PASSWORD=tu_contraseña
 ```
 
-Para definirlas desde la terminal de cada sistema operativo, ver [7.6](#76-ejecutar-desde-la-terminal-windows-macos-y-linux).
+Para definirlas desde la terminal de cada sistema operativo, ver [7.5](#75-ejecutar-desde-la-terminal-windows-macos-y-linux).
 
 > No escribir credenciales reales en el código, en este README ni en archivos versionados. La configuración local (`.idea/`, `.env`) está excluida por `.gitignore`.
 
