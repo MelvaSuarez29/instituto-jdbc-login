@@ -54,7 +54,7 @@ Existe una única clase de conexión (`conectorMysql`).
 | JDK | 21 o superior |
 | IDE | IntelliJ IDEA (opcional si se ejecuta desde la terminal) |
 | MySQL | **8.0.16 o posterior** (necesario para que se apliquen las restricciones `CHECK`) |
-| phpMyAdmin | Para ejecutar el script SQL y verificar los datos (opcional; también se puede usar la terminal de MySQL) |
+| Gestor de Base de Datos | **MySQL Workbench** o **phpMyAdmin (XAMPP)** para ejecutar el script SQL y verificar los datos (opcional; también se puede usar la terminal de MySQL) |
 | Driver | MySQL Connector/J |
 | Git | Para clonar el repositorio |
 
@@ -63,7 +63,17 @@ Existe una única clase de conexión (`conectorMysql`).
 ```
 Instituto/
 ├── evidencias/
-│   └── (capturas de las pruebas)
+│   ├── 01_login_error.jpg
+│   ├── 02__lista_estudiantes_asignaturas.jpg
+│   ├── 03_registro_nota.png
+│   ├── 04_consultar_notas.png
+│   ├── 05_estudiante_consulta_nota.png
+│   ├── 06_nota_invalida.png
+│   ├── 07_ID_estudiante_inexistente.png
+│   ├── 08_nota_duplicada.png
+│   ├── 09_entrada_no_numerica.png
+│   ├── 10_cerrar_sesion.png
+│   └── 11_persistencia_mysql.png
 ├── diagram/
 │   └── Diagrama_instituto.png
 ├── sql/
@@ -91,7 +101,7 @@ Instituto/
 ## 📐 Arquitectura y Diagrama UML
 
 > El diseño sigue un patrón por capas para separar las responsabilidades:  
-> Diagrama [Instituto](schemas/Diagrama_instituto.png)
+> Diagrama [Instituto](diagram/Diagrama_instituto.png)
 
 ```mermaid
 classDiagram
@@ -481,104 +491,114 @@ Programacion Orientada a Objetos | 9.5
 
 | # | Prueba | Resultado esperado | Estado |
 |---|---|---|:---:|
-| 1 | Usuario o contraseña incorrectos | Mensaje `Credenciales incorrectas`; no se accede a ningún menú | [✔️ Ver captura](evidencias/01_login_error.jpg) |
-| 2 | Profesor lista estudiantes y asignaturas | El sistema muestra las tablas correctamente con sus IDs y datos | [✔️ Ver captura](evidencias/02_lista_estudiantes_asignaturas.jpg) |
-| 3 | Profesor inserta nota | Registra la nota exitosamente y confirma con `Notas registradas: 1` | [✔️ Ver captura](evidencias/03_registro_nota.png) |
-| 4 | Profesor consulta notas | Visualiza la lista completa de todas las notas del sistema | [✔️ Ver captura](evidencias/04_consultar_notas.png) |
-| 5 | Ana y Luis consultan sus notas | Cada uno ve únicamente sus propias notas, sin acceso a las del otro | [✔️ Ver captura](evidencias/05_estudiante_consulta_nota.png) |
-| 6 | Nota `-1`, `11` o `NaN` | Rechazada con el mensaje `Calificación incorrecta` | [✔️ Ver captura](evidencias/06_nota_invalida.png) |
-| 7 | ID de estudiante o asignatura inexistente | MySQL rechaza la inserción por clave foránea (Foreign Key) | [✔️ Ver captura](evidencias/07_ID_estudiante_inexistente.png) |
-| 8 | Nota duplicada (mismo estudiante y asignatura) | MySQL rechaza la segunda inserción por restricción `UNIQUE` | [✔️ Ver captura](evidencias/08_nota_duplicada.png) |
-| 9 | Entrada no numérica en el menú | Mensaje `Ingrese un número válido` y el menú continúa sin cerrarse | [✔️ Ver captura](evidencias/09_entrada_no_numerica.png) |
-| 10 | Cerrar sesión | Vuelve al menú inicial y permite ingresar con otro perfil | [✔️ Ver captura](evidencias/10_cerrar_sesion.png) |
-| 11 | Persistencia | Tras cerrar y volver a ejecutar Java, `SELECT * FROM notas;` conserva los datos | [✔️ Ver captura](evidencias/11_persistencia_mysql.png) |
+| 1 | Usuario o contraseña incorrectos | Mensaje `Credenciales incorrectas`; no se accede a ningún menú | [✔️ P1](evidencias/01_login_error.jpg) |
+| 2 | Profesor lista estudiantes y asignaturas | El sistema muestra las tablas correctamente con sus IDs y datos | [✔️ P2](evidencias/02_lista_estudiantes_asignaturas.jpg) |
+| 3 | Profesor inserta nota | Registra la nota exitosamente y confirma con `Notas registradas: 1` | [✔️ P3](evidencias/03_registro_nota.png) |
+| 4 | Profesor consulta notas | Visualiza la lista completa de todas las notas del sistema | [✔️ P4](evidencias/04_consultar_notas.png) |
+| 5 | Ana y Luis consultan sus notas | Cada uno ve únicamente sus propias notas, sin acceso a las del otro | [✔️ P5](evidencias/05_estudiante_consulta_nota.png) |
+| 6 | Nota `-1`, `11` o `NaN` | Rechazada con el mensaje `Calificación incorrecta` | [✔️ P6](evidencias/06_nota_invalida.png) |
+| 7 | ID de estudiante o asignatura inexistente | MySQL rechaza la inserción por clave foránea (Foreign Key) | [✔️ P7](evidencias/07_ID_estudiante_inexistente.png) |
+| 8 | Nota duplicada (mismo estudiante y asignatura) | MySQL rechaza la segunda inserción por restricción `UNIQUE` | [✔️ P8](evidencias/08_nota_duplicada.png) |
+| 9 | Entrada no numérica en el menú | Mensaje `Ingrese un número válido` y el menú continúa sin cerrarse | [✔️ P9](evidencias/09_entrada_no_numerica.png) |
+| 10 | Cerrar sesión | Vuelve al menú inicial y permite ingresar con otro perfil | [✔️ P10](evidencias/10_cerrar_sesion.png) |
+| 11 | Persistencia | Tras cerrar y volver a ejecutar Java, `SELECT * FROM notas;` conserva los datos | [✔️ P11](evidencias/11_persistencia_mysql.png) |
+
 
 ### Evidencia
 
-Salida de consola **esperada** para cada prueba. Las capturas reales de la ejecución se guardan en la carpeta [`evidencias/`](evidencias/).
+Salida de consola **esperada** para cada prueba. Las capturas reales de la ejecución se encuentran adjuntas en cada caso y guardadas en la carpeta [`evidencias/`](evidencias/).
 
 **1. Credenciales incorrectas**
-
 ```
 --- INSTITUTO ---
 1. Iniciar sesion | 2. Salir
-1
-Usuario: ana
-Contrasena: clave_erronea
-Credenciales incorrectas
+   1
+   Usuario: ana
+   Contrasena: clave_erronea
+   Credenciales incorrectas
 ```
 
-**2. Profesor registra y consulta notas**
+**2. Profesor lista estudiantes y asignaturas**
 
 ```
 PROFESOR: profesor
 1. Estudiantes | 2. Asignaturas
-3. Registrar nota | 4. Ver notas | 5. Salir
-3
-ID estudiante: 1
-ID asignatura: 1
-Nota (usar punto decimal): 9.5
-Notas registradas: 1
+   1
+   --- LISTA DE ESTUDIANTES ---
+   ID: 1 | Ana Lopez | Carrera: Software | Promedio: 9.2
+   ID: 2 | Luis Perez | Carrera: Redes | Promedio: 8.5
+   ...
 ```
 
+**3. Profesor registra nota**
+```
+PROFESOR: profesor
+1. Estudiantes | 2. Asignaturas
+3. Registrar nota | 4. Ver notas | 5. Salir
+   3
+   ID estudiante: 1
+   ID asignatura: 3
+   Nota (usar punto decimal): 8.5
+   Notas registradas: 1
+```
+
+**4. Profesor consulta todas las notas**
 ```
 4
-<Nombre> <Apellido> | Programacion Orientada a Objetos | 9.5
-<Nombre> <Apellido> | Programacion Orientada a Objetos | 8.0
+Ana Lopez | Programacion Orientada a Objetos | 9.5
+Luis Perez | Programacion Orientada a Objetos | 8.0
+Ana Lopez | Estructura de Datos | 8.5
 ```
 
-**3. Ana y Luis ven solo sus notas** (ejemplo con Luis)
+**5. Estudiante consulta solo sus notas** (ejemplo con Ana)
 
 ```
-ESTUDIANTE: luis
+ESTUDIANTE: ana
 1. Mis notas | 2. Cerrar sesion
-1
-Programacion Orientada a Objetos | 8.0
+   1
+   Programacion Orientada a Objetos | 9.5
+   Estructura de Datos | 8.5
 ```
 
-**4. Nota inválida** (`-1`, `11` o `NaN`)
+**6. Nota inválida** (`-1`, `11` o `NaN`)
 
 ```
 Nota (usar punto decimal): 11
 Calificacion incorrecta
 ```
 
-**5. ID inexistente** (clave foránea)
+**7. ID inexistente** (clave foránea)
 
 ```
-ID estudiante: 999
+ID estudiante: 99
 ID asignatura: 1
 Nota (usar punto decimal): 7
 Error SQL: Cannot add or update a child row: a foreign key constraint fails ...
 ```
 
-**6. Nota duplicada** (`UNIQUE`)
-
+**8. Nota duplicada** (`UNIQUE`)
 ```
-Error SQL: Duplicate entry '1-1' for key ...
+Error SQL: Duplicate entry '1-1' for key 'notas.estudiante_id'
 ```
 
-**7. Entrada no numérica**
-
+**9. Entrada no numérica**
 ```
 ID estudiante: abc
-Ingrese un numero valido
+Error: Debes ingresar un número válido.
 ```
 
-**8. Cierre de sesión**
+**10. Cierre de sesión**
 
 ```
-5
-
 --- INSTITUTO ---
 1. Iniciar sesion | 2. Salir
 ```
 
-**9. Persistencia en MySQL**
-
+**11. Persistencia en MySQL**
 ```sql
 SELECT * FROM notas;
 ```
+
 
 Las filas registradas siguen presentes después de cerrar y volver a ejecutar la aplicación.
 
@@ -593,17 +613,15 @@ Las filas registradas siguen presentes después de cerrar y volver a ejecutar la
 >`SHA2` es una **simplificación didáctica**. En un sistema real se debe usar **Argon2id, bcrypt o PBKDF2 con salt**. No utilizar datos ni contraseñas reales.
 
 ## 12. Solución de problemas
-
 | Mensaje | Causa probable | Qué revisar |
 |---|---|---|
 | `No suitable driver` | Falta el driver | Agregar Connector/J en *File > Project Structure > Libraries* o incluir `lib/*` en el classpath |
 | `Access denied for user` | Credenciales incorrectas | Revisar `MYSQL_USER` y `MYSQL_PASSWORD` en la configuración de ejecución o en la terminal |
-| `Communications link failure` | Servidor apagado o puerto distinto | Iniciar MySQL y comprobar el puerto 3306 |
-| `Unknown database 'instituto'` | Base de datos no creada | Crear la base y ejecutar `sql/instituto.sql` |
-| `Table 'instituto.usuarios' doesn't exist` | Script SQL no ejecutado | Ejecutar `sql/instituto.sql` en phpMyAdmin o con `mysql` |
+| `Communications link failure` | Servidor apagado o puerto distinto | Iniciar MySQL (en MySQL Workbench o XAMPP) y comprobar el puerto 3306 |
+| `Unknown database 'instituto'` | Base de datos no creada | Crear la base y ejecutar `sql/instituto.sql` en **MySQL Workbench** o en **XAMPP (phpMyAdmin)** |
+| `Table 'instituto.usuarios' doesn't exist` | Script SQL no ejecutado | Ejecutar `sql/instituto.sql` en **MySQL Workbench** o en **XAMPP (phpMyAdmin)** |
 | Siempre aparece `Credenciales incorrectas` | Cuentas no cargadas o contraseña mal escrita | Verificar `SELECT * FROM usuarios;` y los datos de [cuentas de prueba](#8-cuentas-de-prueba) |
-| Las restricciones `CHECK` no se aplican | MySQL anterior a 8.0.16 | Actualizar a MySQL 8.0.16 o posterior |
-
+| Las restricciones `CHECK` no se aplican | MySQL anterior a 8.0.16 | Actualizar a MySQL 8.0.16 o posterior (tanto en Workbench como en XAMPP) |
 ---
 > ***Autor:** Melva Suarez*  
 > ***Link repositorio:** [Instituto](https://github.com/MelvaSuarez29/instituto-jdbc-login.git)*   

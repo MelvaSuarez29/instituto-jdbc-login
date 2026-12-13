@@ -1,6 +1,7 @@
 -- 									ESCUELA POLITÉCNICA NACIONAL
--- 									PROGRAMACIÓN ORIENTADA A OBJETOS 
--- NOMOBRE: Melva P. Suarez
+-- 							       PROGRAMACIÓN ORIENTADA A OBJETOS
+--                          Sistema académico con login Instituto JDBC Login
+-- Nombre: Melva P. Suarez
 -- -------------------------------------------------------------------------------------------------------------------------------------------------
 
 DROP DATABASE IF EXISTS instituto;
@@ -24,7 +25,7 @@ CREATE TABLE asignaturas (
     creditos INT NOT NULL
 );
 
--- 3. Tabla usuarios (Estructura del PDF)
+-- 3. Tabla usuarios
 CREATE TABLE usuarios (
     id INT AUTO_INCREMENT PRIMARY KEY,
     usuario VARCHAR(50) NOT NULL UNIQUE,
@@ -35,7 +36,7 @@ CREATE TABLE usuarios (
     CHECK ((perfil='ESTUDIANTE' AND estudiante_id IS NOT NULL) OR (perfil='PROFESOR' AND estudiante_id IS NULL))
 );
 
--- 4. Tabla notas (Estructura del PDF)
+-- 4. Tabla notas
 CREATE TABLE notas (
     id INT AUTO_INCREMENT PRIMARY KEY,
     estudiante_id INT NOT NULL,
@@ -49,10 +50,7 @@ CREATE TABLE notas (
     UNIQUE (estudiante_id, asignatura_id)
 );
 
--- ==========================================
 -- INSERTS (10 por tabla)
--- ==========================================
-
 -- Insertar Asignaturas
 INSERT INTO asignaturas (nombre, creditos) VALUES
 ('Programación Orientada a Objetos', 4), 
@@ -66,7 +64,7 @@ INSERT INTO asignaturas (nombre, creditos) VALUES
 ('Ingeniería de Software', 3), 
 ('Ciberseguridad', 3);
 
--- Insertar Estudiantes (Se cambió Sofia Torres por David Mendez)
+-- Insertar Estudiantes
 INSERT INTO estudiantes (nombre, apellido, carrera, edad, promedio) VALUES
 ('Ana', 'Lopez', 'Software', 20, 9.20), 
 ('Luis', 'Perez', 'Redes', 21, 8.50),
@@ -92,7 +90,7 @@ INSERT INTO usuarios (usuario, contrasena, perfil, estudiante_id) VALUES
 ('diego', SHA2('diego123',256), 'ESTUDIANTE', 7),
 ('valeria', SHA2('valeria123',256), 'ESTUDIANTE', 8);
 
--- Insertar Notas (Nota de David Mendez en lugar de Sofia)
+-- Insertar Notas
 INSERT INTO notas (estudiante_id, asignatura_id, profesor_id, calificacion) VALUES
 (1, 1, 1, 9.50), -- Ana en POO (Profesor 1)
 (1, 2, 1, 8.75), -- Ana en BD (Profesor 1)
@@ -104,7 +102,10 @@ INSERT INTO notas (estudiante_id, asignatura_id, profesor_id, calificacion) VALU
 (4, 5, 2, 9.10), -- Maria en Sistemas (Profesor 2)
 (5, 6, 1, 7.00), -- Pedro en Cálculo (Profesor 1)
 (6, 9, 2, 9.50); -- David en Ing. Software (Profesor 2)
--- Revisar Tablas 
+
+
+-- Revisar Tablas
+USE instituto;
 SELECT * FROM estudiantes;
 SELECT * FROM usuarios;
 SELECT * FROM asignaturas;
