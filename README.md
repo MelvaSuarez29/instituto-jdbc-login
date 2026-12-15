@@ -504,7 +504,7 @@ Programacion Orientada a Objetos | 9.5
 | 11 | Persistencia | Tras cerrar y volver a ejecutar Java, `SELECT * FROM notas;` conserva los datos | [✔️ P11](evidencias/11_persistencia_mysql.png) |
 
 
-### Evidencia
+## Evidencia
 
 Salida de consola **esperada** para cada prueba. Las capturas reales de la ejecución se encuentran adjuntas en cada caso y guardadas en la carpeta [`evidencias/`](evidencias/).
 
