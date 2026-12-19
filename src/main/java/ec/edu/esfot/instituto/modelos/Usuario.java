@@ -42,4 +42,14 @@ public class Usuario {
     public void setEstudianteId(Integer estudianteId) {
         this.estudianteId = estudianteId;
     }
+
+    @Override
+    public String toString() {
+        return "Usuario{" +
+                "id=" + id +
+                ", usuario='" + usuario + '\'' +
+                ", contrasena='" + contrasena + '\'' +
+                ", perfil='" + perfil + '\'' +
+                ", estudianteId=" + estudianteId;
+    }
 }
