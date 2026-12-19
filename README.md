@@ -10,8 +10,8 @@
 > **Lenguaje:** Java (JDK 21 o superior · probado en JDK 21)  
 > **Tecnologías:** Java · JDBC · MySQL 8 · IntelliJ IDEA
 
-> Toda la aplicación se ejecuta en consola con `Scanner`.
-> No tiene interfaz gráfica.
+> Esta versión migra el sistema de consola a una aplicación de escritorio con **JavaFX 21, FXML y Scene Builder**.
+> Ya no utiliza `Scanner` ni menús de consola: toda la interacción se hace con ventanas, tablas, formularios y alertas.
 
 ## Tabla de contenido
 
@@ -36,77 +36,270 @@
 
 ## 1. Descripción y alcance
 
-Este proyecto amplía el sistema **Instituto** de los talleres anteriores (estudiantes y asignaturas) con:
+Este proyecto evoluciona el sistema **Instituto** de consola (taller anterior) a una **aplicación de escritorio con interfaz gráfica**. Se reutilizan los modelos, los DAO, las consultas SQL y la conexión existentes; los DAO ahora **devuelven objetos y colecciones** en lugar de imprimir resultados. La aplicación incluye:
 
-- **Autenticación:** inicio de sesión con usuario y contraseña verificados contra MySQL.
-- **Autorización por perfil:** el menú y las operaciones disponibles dependen del perfil recuperado de la base de datos, no de una elección del usuario.
-- **Registro de calificaciones:** una nota sobre 10 por estudiante y asignatura.
-- **Cierre de sesión:** ambos perfiles pueden cerrar sesión e ingresar con otra cuenta.
+- **Autenticación (RF01):** ventana de inicio de sesión con `TextField`, `PasswordField`, botones **Ingresar** y **Limpiar** y mensajes de validación. Las credenciales se verifican contra MySQL; las credenciales incorrectas no cierran la aplicación.
+- **Navegación según perfil (RF02):** el perfil se obtiene de la base de datos, nunca de una elección del usuario.
+   - **ESTUDIANTE:** consulta únicamente sus notas y cierra sesión.
+   - **PROFESOR:** consulta estudiantes y asignaturas, registra notas, consulta todas las notas y cierra sesión.
+- **Consultas con `TableView` (RF04, RF06, RF07, RF10):** notas del estudiante, estudiantes, asignaturas y consulta general de notas con `JOIN` (nombres en lugar de identificadores).
+- **Registro de calificaciones (RF08, RF09):** formulario con dos `ComboBox` cargados dinámicamente desde MySQL, campo de calificación, botones **Registrar** y **Limpiar** y mensajes con `Label`/`Alert`. Valida estudiante y asignatura seleccionados, nota numérica y finita entre 0 y 10, nota duplicada y perfil PROFESOR.
+- **Cierre de sesión (RF11):** elimina la sesión, regresa al login con los campos limpios y no permite volver a pantallas anteriores sin autenticarse.
 
-Se conservan las clases `Estudiante`, `Asignatura` y sus DAO.
-Los métodos `consultarEstudiantes()` y `consultarAsignaturas()` siguen disponibles.
-Existe una única clase de conexión (`conectorMysql`).
+**Flujo de la arquitectura:** `Usuario → FXML → Controladores JavaFX → DAO → Conexión JDBC → MySQL`.
+
+Se conservan las clases `Estudiante`, `Asignatura`, `Usuario`, `Nota` y sus DAO. Los métodos `consultarEstudiantes()` y `consultarAsignaturas()` siguen disponibles (ahora devuelven `ArrayList`). Existe una única clase de conexión (`conectorMysql`). No se incluye modificar ni eliminar notas, administrar usuarios, registrar estudiantes ni actualizar promedios.
 
 ## 2. Requisitos
 
 | Componente | Versión / detalle |
 |---|---|
 | JDK | 21 o superior |
-| IDE | IntelliJ IDEA (opcional si se ejecuta desde la terminal) |
+| JavaFX | 21 (se descarga con Maven) |
+| Maven | 3.9 o superior (incluido en IntelliJ IDEA) |
+| IDE | IntelliJ IDEA (opcional si se ejecuta desde la terminal con Maven) |
+| Scene Builder | Para editar los archivos `.fxml` (opcional para ejecutar) |
 | MySQL | **8.0.16 o posterior** (necesario para que se apliquen las restricciones `CHECK`) |
 | Gestor de Base de Datos | **MySQL Workbench** o **phpMyAdmin (XAMPP)** para ejecutar el script SQL y verificar los datos (opcional; también se puede usar la terminal de MySQL) |
-| Driver | MySQL Connector/J |
+| Driver | MySQL Connector/J (dependencia Maven) |
 | Git | Para clonar el repositorio |
 
 ## 3. Estructura del proyecto
 
 ```
 Instituto/
-├── evidencias/
-│   ├── 01_login_error.jpg
-│   ├── 02__lista_estudiantes_asignaturas.jpg
-│   ├── 03_registro_nota.png
-│   ├── 04_consultar_notas.png
-│   ├── 05_estudiante_consulta_nota.png
-│   ├── 06_nota_invalida.png
-│   ├── 07_ID_estudiante_inexistente.png
-│   ├── 08_nota_duplicada.png
-│   ├── 09_entrada_no_numerica.png
-│   ├── 10_cerrar_sesion.png
-│   └── 11_persistencia_mysql.png
+├── capturas/                                  <- evidencias de las 20 pruebas JavaFX
+│   ├── 01_login_estudiante.png
+│   ├── 02_login_profesor.png
+│   ├── 03_credenciales_incorrectas.png
+│   ├── 04_campos_vacios.png
+│   ├── 05_notas_propias.png
+│   ├── 06_consulta_estudiantes.png
+│   ├── 07_consulta_asignaturas.png
+│   ├── 08_registro_valido.png
+│   ├── 09_nota_negativa.png
+│   ├── 10_nota_mayor_10.png
+│   ├── 11_nota_texto.png
+│   ├── 12_nota_duplicada.png
+│   ├── 13_sin_estudiante.png
+│   ├── 14_sin_asignatura.png
+│   ├── 15_consulta_general.png
+│   ├── 16_acceso_denegado.png
+│   ├── 17_cerrar_sesion.png
+│   ├── 18_otro_usuario.png
+│   ├── 19_persistencia.png
+│   └── 20_mysql_no_disponible.png
 ├── diagram/
-│   └── Diagrama_instituto.png
+│   ├── Diagrama_instituto.png                 <- diagrama de la versión de consola
+│   └── Diagrama_instituto-JavaFx.drawio.png   <- diagrama UML JavaFX (imagen)
+├── evidencias/                                <- capturas del taller anterior (consola)
 ├── sql/
 │   └── instituto.sql
 ├── src/
-│   ├── conexiones/
-│   │   └── conectorMysql.java
-│   ├── modelos/
-│   │   ├── Asignatura.java 
-│   │   ├── Estudiante.java
-│   │   ├── Nota.java 
-│   │   └── Usuario.java
-│   ├── dao/
-│   │   ├── AsignaturaDAO.java
-│   │   ├── EstudianteDAO.java
-│   │   ├── NotaDAO.java 
-│   │   └── UsuarioDAO.java
-│   └── Main.java
+│   └── main/
+│       ├── java/
+│       │   ├── module-info.java
+│       │   └── ec/edu/esfot/instituto/
+│       │       ├── HelloApplication.java
+│       │       ├── Launcher.java
+│       │       ├── conexiones/
+│       │       │   └── conectorMysql.java
+│       │       ├── modelos/
+│       │       │   ├── Asignatura.java
+│       │       │   ├── Estudiante.java
+│       │       │   ├── Nota.java
+│       │       │   └── Usuario.java
+│       │       ├── dao/
+│       │       │   ├── AsignaturaDAO.java
+│       │       │   ├── EstudianteDAO.java
+│       │       │   ├── NotaDAO.java
+│       │       │   └── UsuarioDAO.java
+│       │       ├── controladores/
+│       │       │   ├── LoginController.java
+│       │       │   ├── MenuEstudianteController.java
+│       │       │   ├── MenuProfesorController.java
+│       │       │   ├── EstudiantesController.java
+│       │       │   ├── AsignaturasController.java
+│       │       │   ├── RegistrarNotaController.java
+│       │       │   └── NotasController.java
+│       │       └── util/
+│       │           ├── Sesion.java
+│       │           └── Navegador.java
+│       └── resources/ec/edu/esfot/instituto/
+│           ├── login-view.fxml
+│           ├── estudiante-menu-view.fxml
+│           ├── profesor-menu-view.fxml
+│           ├── estudiantes-view.fxml
+│           ├── asignaturas-view.fxml
+│           ├── registrar-nota-view.fxml
+│           └── notas-view.fxml
+├── pom.xml
 ├── .gitignore
 └── README.md
-
 ```
 
 ## 3.1 Diagrama de clases
 ## 📐 Arquitectura y Diagrama UML
 
 > El diseño sigue un patrón por capas para separar las responsabilidades:  
-> Diagrama [Instituto](diagram/Diagrama_instituto.png)
+> Diagrama [Instituto JavaFX](diagram/Diagrama_instituto-JavaFx.drawio.png)  
+> **Arquitectura por capas:**   
+> **Usuario → FXML → Controladores JavaFX → DAO → `conectorMysql` (JDBC) → MySQL**.
+> Los controladores y los DAO utilizan los modelos.
 
 ```mermaid
 classDiagram
-    direction LR
- 
+    direction TB
+
+    namespace arranque {
+        class Launcher {
+            +main(String[] args)$ void
+        }
+        class HelloApplication {
+            <<Application>>
+            +start(Stage stage) void
+        }
+    }
+
+    namespace vistas_fxml {
+        class LoginView["login-view.fxml"] {
+            <<FXML>>
+        }
+        class MenuEstudianteView["estudiante-menu-view.fxml"] {
+            <<FXML>>
+        }
+        class MenuProfesorView["profesor-menu-view.fxml"] {
+            <<FXML>>
+        }
+        class EstudiantesView["estudiantes-view.fxml"] {
+            <<FXML>>
+        }
+        class AsignaturasView["asignaturas-view.fxml"] {
+            <<FXML>>
+        }
+        class RegistrarNotaView["registrar-nota-view.fxml"] {
+            <<FXML>>
+        }
+        class NotasView["notas-view.fxml"] {
+            <<FXML>>
+        }
+    }
+
+    namespace controladores {
+        class LoginController {
+            <<Controller>>
+            -TextField txtUsuario
+            -PasswordField txtContrasena
+            -Label lblMensaje
+            -UsuarioDAO usuarioDAO
+            +ingresar() void
+            +limpiar() void
+            -abrirMenuSegunPerfil(Usuario u) void
+        }
+        class MenuEstudianteController {
+            <<Controller>>
+            -Label lblBienvenida
+            -Label lblUsuario
+            -Label lblPerfil
+            +initialize() void
+            +consultarNotas() void
+            +cerrarSesion() void
+        }
+        class MenuProfesorController {
+            <<Controller>>
+            -Label lblBienvenida
+            -Label lblUsuario
+            -Label lblPerfil
+            +initialize() void
+            +abrirEstudiantes() void
+            +abrirAsignaturas() void
+            +abrirRegistrarNota() void
+            +abrirNotas() void
+            +cerrarSesion() void
+        }
+        class EstudiantesController {
+            <<Controller>>
+            -TableView~Estudiante~ tabla
+            -TableColumn colId, colNombre, colApellido
+            -TableColumn colCarrera, colEdad, colPromedio
+            -EstudianteDAO dao
+            +initialize() void
+            +volver() void
+        }
+        class AsignaturasController {
+            <<Controller>>
+            -TableView~Asignatura~ tabla
+            -TableColumn colId, colNombre, colCreditos
+            -AsignaturaDAO dao
+            +initialize() void
+            +volver() void
+        }
+        class RegistrarNotaController {
+            <<Controller>>
+            -ComboBox~Estudiante~ cbEstudiante
+            -ComboBox~Asignatura~ cbAsignatura
+            -TextField txtCalificacion
+            -Label lblMensaje
+            -EstudianteDAO estudianteDAO
+            -AsignaturaDAO asignaturaDAO
+            -NotaDAO notaDAO
+            +initialize() void
+            -cargarCombos() void
+            +registrar() void
+            -leerCalificacion() double
+            +limpiar() void
+            +volver() void
+        }
+        class NotasController {
+            <<Controller>>
+            -TableView~Nota~ tabla
+            -TableColumn colEstudiante, colAsignatura, colCalificacion
+            -NotaDAO dao
+            +initialize() void
+            +volver() void
+        }
+    }
+
+    namespace util {
+        class Sesion {
+            <<utility>>
+            -Usuario usuarioActual$
+            +setUsuarioActual(Usuario u)$ void
+            +getUsuarioActual()$ Usuario
+            +haySesion()$ boolean
+            +esPerfil(String perfil)$ boolean
+            +cerrar()$ void
+        }
+        class Navegador {
+            <<utility>>
+            +cambiarVista(Node origen, String fxml, String titulo)$ void
+            +mostrarAlerta(AlertType tipo, String titulo, String msg)$ void
+        }
+    }
+
+    namespace dao {
+        class UsuarioDAO {
+            -conectorMysql mysql
+            +login(String usuario, String contrasena) Usuario
+        }
+        class EstudianteDAO {
+            -conectorMysql mysql
+            +consultarEstudiantes() ArrayList~Estudiante~
+        }
+        class AsignaturaDAO {
+            -conectorMysql mysql
+            +consultarAsignaturas() ArrayList~Asignatura~
+        }
+        class NotaDAO {
+            -conectorMysql mysql
+            +insertarNota(Nota n, Usuario u) int
+            +existeNota(int estId, int asigId) boolean
+            +consultarMisNotas(Usuario u) ArrayList~Nota~
+            +consultarTodasNotas(Usuario u) ArrayList~Nota~
+            -exigirPerfil(Usuario u, String perfil) void
+        }
+    }
+
     namespace conexiones {
         class conectorMysql {
             -String url
@@ -115,89 +308,127 @@ classDiagram
             +conectar() Connection
         }
     }
- 
+
     namespace modelos {
         class Usuario {
             -int id
-            -int estudianteId
             -String usuario
             -String perfil
+            -Integer estudianteId
+            +Usuario(int, String, String, Integer)
             +getId() int
             +getUsuario() String
             +getPerfil() String
-            +getEstudianteId() int
+            +getEstudianteId() Integer
+            +esProfesor() boolean
+            +esEstudiante() boolean
+        }
+        class Estudiante {
+            -int id
+            -String nombre
+            -String apellido
+            -String carrera
+            -int edad
+            -double promedio
+            +getters()
+            +toString() String
+        }
+        class Asignatura {
+            -int id
+            -String nombre
+            -int creditos
+            +getters()
+            +toString() String
         }
         class Nota {
+            -int id
             -int estudianteId
             -int asignaturaId
+            -int profesorId
             -double calificacion
-            +getEstudianteId() int
-            +getAsignaturaId() int
-            +getCalificacion() double
-        }
-        class Estudiante
-        class Asignatura
-    }
- 
-    namespace dao {
-        class UsuarioDAO {
-            -conectorMysql mysql
-            +login(String usuario, String contrasena) Usuario
-        }
-        class NotaDAO {
-            -conectorMysql mysql
-            +insertarNota(Nota nota, Usuario usuario) void
-            +consultarMisNotas(Usuario usuario) void
-            +consultarTodasNotas(Usuario usuario) void
-        }
-        class EstudianteDAO {
-            +consultarEstudiantes() void
-        }
-        class AsignaturaDAO {
-            +consultarAsignaturas() void
+            -String estudianteNombre
+            -String asignaturaNombre
+            +Nota(estudianteId, asignaturaId, calificacion)
+            +Nota(7 campos con nombres JOIN)
+            +getters()
         }
     }
- 
-    class Main {
-        +main(String[] args) void$
-        +menuEstudiante(Scanner t, Usuario u) void$
-        +menuProfesor(Scanner t, Usuario u) void$
+
+    class MySQL["MySQL · instituto"] {
+        <<database>>
+        estudiantes
+        asignaturas
+        usuarios
+        notas
     }
- 
-    %% Dependencias de conexión
-    UsuarioDAO --> conectorMysql : usa
-    NotaDAO --> conectorMysql : usa
+
+    %% Arranque y vistas
+    Launcher ..> HelloApplication : launch()
+    HelloApplication ..> LoginView : carga
+
+    LoginView --> LoginController : fx controller
+    MenuEstudianteView --> MenuEstudianteController : fx controller
+    MenuProfesorView --> MenuProfesorController : fx controller
+    EstudiantesView --> EstudiantesController : fx controller
+    AsignaturasView --> AsignaturasController : fx controller
+    RegistrarNotaView --> RegistrarNotaController : fx controller
+    NotasView --> NotasController : fx controller
+
+    %% Controladores -> DAO
+    LoginController ..> UsuarioDAO : autentica
+    EstudiantesController ..> EstudianteDAO : consulta
+    AsignaturasController ..> AsignaturaDAO : consulta
+    RegistrarNotaController ..> EstudianteDAO : llena ComboBox
+    RegistrarNotaController ..> AsignaturaDAO : llena ComboBox
+    RegistrarNotaController ..> NotaDAO : registra
+    NotasController ..> NotaDAO : consulta
+
+    %% Controladores -> utilidades (sesión y navegación)
+    LoginController ..> Sesion : inicia sesión
+    MenuEstudianteController ..> Sesion : lee / cierra
+    MenuProfesorController ..> Sesion : lee / cierra
+    EstudiantesController ..> Sesion : valida perfil
+    AsignaturasController ..> Sesion : valida perfil
+    RegistrarNotaController ..> Sesion : profesor de la sesión
+    NotasController ..> Sesion : perfil e ID de sesión
+    LoginController ..> Navegador
+    MenuEstudianteController ..> Navegador
+    MenuProfesorController ..> Navegador
+    EstudiantesController ..> Navegador
+    AsignaturasController ..> Navegador
+    RegistrarNotaController ..> Navegador
+    NotasController ..> Navegador
+
+    %% DAO -> conexión -> base de datos
+    UsuarioDAO ..> conectorMysql : usa
     EstudianteDAO ..> conectorMysql : usa
     AsignaturaDAO ..> conectorMysql : usa
- 
-    %% Creación y uso de modelos
-    UsuarioDAO ..> Usuario : crea
-    NotaDAO ..> Nota : recibe
-    NotaDAO ..> Usuario : valida perfil y sesión
-    EstudianteDAO ..> Estudiante : consulta
-    AsignaturaDAO ..> Asignatura : consulta
- 
-    %% Presentación
-    Main ..> UsuarioDAO : login
-    Main ..> NotaDAO : notas
-    Main ..> EstudianteDAO : lista
-    Main ..> AsignaturaDAO : lista
-    Main ..> Usuario : sesión
-    Main ..> Nota : crea
- 
-    %% Relación entre modelos (por clave foránea)
-    Usuario "0..1" ..> "1" Estudiante : estudianteId
-    Nota "*" ..> "1" Estudiante : estudianteId
-    Nota "*" ..> "1" Asignatura : asignaturaId
-```
+    NotaDAO ..> conectorMysql : usa
+    conectorMysql --> MySQL : JDBC
 
+    %% DAO -> modelos
+    UsuarioDAO ..> Usuario : crea
+    EstudianteDAO ..> Estudiante : crea
+    AsignaturaDAO ..> Asignatura : crea
+    NotaDAO ..> Nota : crea
+    NotaDAO ..> Usuario : valida perfil
+
+    %% Relaciones entre modelos (claves foráneas)
+    Usuario "0..1" --> "1" Estudiante : estudiante_id
+    Nota "*" --> "1" Estudiante : estudiante_id
+    Nota "*" --> "1" Asignatura : asignatura_id
+    Nota "*" --> "1" Usuario : profesor_id
+```
 
 | Paquete | Responsabilidad |
 |---|---|
+| `arranque` (raíz) | `Launcher` inicia JavaFX; `HelloApplication` carga `login-view.fxml`. |
+| `vistas_fxml` (resources) | Siete interfaces editables en Scene Builder, cada una con su `fx:controller`. |
+| `controladores` | Eventos de la interfaz; validan entradas y perfil y llaman a los DAO. No contienen SQL. |
+| `util` | `Sesion` guarda el usuario autenticado; `Navegador` cambia de vista y muestra alertas. |
+| `dao` | Acceso a datos con `PreparedStatement` y `try-with-resources`; devuelven objetos o `ArrayList` en lugar de imprimir. |
 | `conexiones` | Conexión a MySQL mediante JDBC, con credenciales tomadas de variables de entorno. |
 | `modelos` | Clases del dominio: `Estudiante`, `Asignatura`, `Usuario` (sesión, sin contraseña) y `Nota`. |
-| `dao` | Acceso a datos con `PreparedStatement` y `try-with-resources`. |
-| (raíz) `Main` | Menús de consola: inicio de sesión, menú de estudiante y menú de profesor. |
 
 ## 4. Base de datos
 
@@ -208,12 +439,21 @@ Base de datos: **`instituto`**. El script completo está en [`sql/instituto.sql`
 3. `usuarios` (depende de `estudiantes`)
 4. `notas` (depende de `estudiantes`, `asignaturas` y `usuarios`)
 
+| Tabla | Propósito | Mínimo exigido | Registros del script |
+|---|---|:---:|:---:|
+| `estudiantes` | Información de estudiantes | 8 | 10 |
+| `asignaturas` | Asignaturas disponibles | 6 | 10 |
+| `usuarios` | Credenciales y perfiles (8 estudiantes y 2 profesores) | 10 | 10 |
+| `notas` | Calificaciones registradas | 15 | 15 |
+
 ### Relaciones
 
 - `estudiantes` 1 : N `notas`
 - `asignaturas` 1 : N `notas`
 - `usuarios` (profesor) 1 : N `notas`
 - `estudiantes` 1 : 0..1 `usuarios`
+
+Se conserva **una nota por estudiante y asignatura**, entre 0 y 10. El profesor que registra la nota se obtiene de la sesión autenticada.
 
 ### Tablas nuevas de este taller
 
@@ -247,7 +487,7 @@ CREATE TABLE IF NOT EXISTS notas (
 
 ### Cómo cargar el script
 
-1. Abrir **phpMyAdmin** y seleccionar (o crear) la base `instituto`.
+1. Abrir **phpMyAdmin** (o MySQL Workbench) y seleccionar (o crear) la base `instituto`.
 2. Abrir la pestaña **SQL**, pegar el contenido de `sql/instituto.sql` y ejecutar **una sola vez**.
 3. Verificar con:
 
@@ -255,21 +495,45 @@ CREATE TABLE IF NOT EXISTS notas (
 SELECT * FROM estudiantes;
 SELECT * FROM asignaturas;
 SELECT id, usuario, perfil, estudiante_id FROM usuarios;
+SELECT * FROM notas;
 ```
 
 > **Nota:**
-> los `estudiante_id` de las cuentas `ana` y `luis` deben coincidir con los ID reales de Ana y Luis en la tabla `estudiantes`.
-> Si no son 1 y 2, ajustar el `INSERT` de `usuarios`.
+> el script crea las cuentas de estudiante con el `estudiante_id` de cada estudiante (1 a 8) y las de profesor con `estudiante_id` nulo.
+> Si se cambian los datos de `estudiantes`, ajustar el `INSERT` de `usuarios`.
+> El script elimina y vuelve a crear la base `instituto` (`DROP DATABASE IF EXISTS`); no ejecutarlo sobre datos que se quieran conservar.
 
 La carga también puede hacerse desde la terminal; ver [7.2 Preparar la base de datos](#72-preparar-la-base-de-datos).
 
 ## 5. Instalación del driver MySQL Connector/J
 
-1. Descargar **Connector/J** (opción *Platform Independent*) desde <https://dev.mysql.com/downloads/connector/j/> y extraer el `.jar`.
-2. Copiar el archivo a la carpeta `lib/` del proyecto (ej. `lib/mysql-connector-j-8.x.x.jar`). Si la carpeta no existe, crearla en la raíz del proyecto.
-3. En IntelliJ IDEA: **File > Project Structure > Libraries > `+` > Java**, seleccionar el `.jar` y confirmar con **OK**.
+En esta versión el driver **no se copia manualmente**: Maven lo descarga como dependencia al abrir el proyecto o al compilar. Dependencias principales del `pom.xml` (versiones de referencia):
 
-> El `.jar` no se sube al repositorio (`lib/*.jar` está en `.gitignore`). Quien clone el proyecto debe descargar el driver y agregarlo como se indica arriba.
+```xml
+<dependencies>
+    <dependency>
+        <groupId>org.openjfx</groupId>
+        <artifactId>javafx-controls</artifactId>
+        <version>21.0.5</version>
+    </dependency>
+    <dependency>
+        <groupId>org.openjfx</groupId>
+        <artifactId>javafx-fxml</artifactId>
+        <version>21.0.5</version>
+    </dependency>
+    <dependency>
+        <groupId>com.mysql</groupId>
+        <artifactId>mysql-connector-j</artifactId>
+        <version>8.4.0</version>
+    </dependency>
+</dependencies>
+```
+
+1. Abrir el proyecto en IntelliJ IDEA como proyecto **Maven** (`File > Open` y seleccionar `pom.xml`).
+2. Esperar a que IntelliJ importe las dependencias (o ejecutar `mvn dependency:resolve`).
+3. Si el IDE no las reconoce: panel **Maven > Reload All Maven Projects**.
+
+> Los `.jar` y la carpeta `target/` no se suben al repositorio (están en `.gitignore`).
 
 ## 6. Variables de entorno
 
@@ -286,7 +550,7 @@ private String contrasena = System.getenv("MYSQL_PASSWORD");
 | `MYSQL_USER` | Usuario local de MySQL |
 | `MYSQL_PASSWORD` | Contraseña local de MySQL |
 
-**Configuración en IntelliJ IDEA:** `Run > Edit Configurations > (seleccionar Main) > Environment variables` y escribir:
+**Configuración en IntelliJ IDEA:** `Run > Edit Configurations > (seleccionar la configuración de HelloApplication o Launcher) > Environment variables` y escribir:
 
 ```
 MYSQL_USER=tu_usuario;MYSQL_PASSWORD=tu_contraseña
@@ -311,17 +575,18 @@ cd instituto-jdbc-login
 
 ### 7.2 Preparar la base de datos
 
-**Opción A: phpMyAdmin.** Seguir los pasos de [Cómo cargar el script](#cómo-cargar-el-script).
+**Opción A: phpMyAdmin / MySQL Workbench.** Seguir los pasos de [Cómo cargar el script](#cómo-cargar-el-script).
 
 **Opción B: terminal de MySQL.** Desde la carpeta del proyecto, en cualquier sistema operativo:
 
 ```
-mysql -u TU_USUARIO -p -e "CREATE DATABASE IF NOT EXISTS instituto CHARACTER SET utf8mb4;"
-mysql -u TU_USUARIO -p instituto < sql/instituto.sql
+mysql -u TU_USUARIO -p < sql/instituto.sql
 ```
 
+En Windows con CMD, si la redirección `<` falla:
+
 ```
-cmd /c "mysql -u TU_USUARIO -p instituto < sql/instituto.sql"
+cmd /c "mysql -u TU_USUARIO -p < sql/instituto.sql"
 ```
 
 Verificar que los datos se cargaron:
@@ -330,32 +595,28 @@ Verificar que los datos se cargaron:
 mysql -u TU_USUARIO -p -e "USE instituto; SELECT id, usuario, perfil, estudiante_id FROM usuarios;"
 ```
 
-Ejecutar el script **una sola vez**: repetirlo puede generar errores de claves duplicadas.
+Ejecutar el script **una sola vez**: el propio script recrea la base, pero repetirlo borra las notas registradas desde la aplicación.
 
 ### 7.3 Agregar el driver
 
-Descargar el `.jar` de MySQL Connector/J (ver [sección 5](#5-instalación-del-driver-mysql-connectorj)) y dejarlo en la carpeta `lib/` del proyecto:
-
-```
-instituto-jdbc-login/
-└── lib/
-    └── mysql-connector-j-8.x.x.jar
-```
+No hay que descargar ni copiar ningún `.jar`: la dependencia `mysql-connector-j` ya está declarada en el `pom.xml` (ver [sección 5](#5-instalación-del-driver-mysql-connectorj)). Basta con que Maven pueda descargar las dependencias la primera vez (se requiere conexión a Internet).
 
 ### 7.4 Ejecutar con IntelliJ IDEA
 
 Funciona igual en Windows, macOS y Linux.
 
-1. **File > Open** y seleccionar la carpeta `instituto-jdbc-login`.
+1. **File > Open** y seleccionar el archivo `pom.xml` de la carpeta `instituto-jdbc-login` (abrir como proyecto).
 2. **File > Project Structure > Project** y elegir un **SDK 21** o superior.
-3. **File > Project Structure > Modules**: marcar `src` como carpeta de **Sources**.
-4. **File > Project Structure > Libraries > `+` > Java** y seleccionar el `.jar` de `lib/`.
-5. Abrir `src/Main.java`, ejecutarlo una vez (`Run > Run 'Main'`) para que se cree la configuración y luego ir a **Run > Edit Configurations > Environment variables** para escribir `MYSQL_USER=tu_usuario;MYSQL_PASSWORD=tu_contraseña`.
-6. Ejecutar de nuevo con `Run > Run 'Main'`. La interacción ocurre en la ventana **Run** de IntelliJ.
+3. Esperar la importación de Maven (ver [sección 5](#5-instalación-del-driver-mysql-connectorj)).
+4. Abrir `src/main/java/ec/edu/esfot/instituto/Launcher.java` y ejecutarlo una vez (`Run > Run 'Launcher'`) para que se cree la configuración.
+5. Ir a **Run > Edit Configurations > Environment variables** y escribir `MYSQL_USER=tu_usuario;MYSQL_PASSWORD=tu_contraseña`.
+6. Ejecutar de nuevo con `Run > Run 'Launcher'`. Se abre la ventana de **inicio de sesión**.
+
+Para editar las pantallas: clic derecho sobre un archivo `.fxml` y **Open in SceneBuilder**.
 
 ### 7.5 Ejecutar desde la terminal (Windows, macOS y Linux)
 
-Los comandos se ejecutan desde la **raíz del proyecto** (donde están `src/` y `lib/`). Hay tres pasos: definir las variables de entorno, compilar y ejecutar.
+Los comandos se ejecutan desde la **raíz del proyecto** (donde está `pom.xml`). Hay tres pasos: definir las variables de entorno, compilar y ejecutar con el plugin de JavaFX para Maven.
 
 ### Linux y macOS (bash o zsh)
 
@@ -366,12 +627,11 @@ export MYSQL_PASSWORD=tu_contraseña
 ```
 **2. Compilar**
 ```
-mkdir -p out
-javac -cp "lib/*" -d out $(find src -name "*.java")
+mvn clean compile
 ```
 **3. Ejecutar**
 ```
-java -cp "out:lib/*" Main
+mvn javafx:run
 ```
 
 ### Windows (PowerShell)
@@ -383,12 +643,11 @@ $env:MYSQL_PASSWORD = "tu_contraseña"
 ```
 **2. Compilar**
 ```
-New-Item -ItemType Directory -Force out | Out-Null
-javac -cp "lib/*" -d out (Get-ChildItem -Recurse src -Filter *.java).FullName
+mvn clean compile
 ```
 **3. Ejecutar**
 ```
-java -cp "out;lib/*" Main
+mvn javafx:run
 ```
 
 #### Windows (CMD)
@@ -400,32 +659,17 @@ set MYSQL_PASSWORD=tu_contraseña
 ```
 **2. Compilar**
 ```
-mkdir out
-dir /s /b src\*.java > fuentes.txt
-javac -cp "lib/*" -d out @fuentes.txt
+mvn clean compile
 ```
 **3. Ejecutar**
 ```
-java -cp "out;lib/*" Main
+mvn javafx:run
 ```
-**Diferencia entre sistemas:** el separador del classpath es `:` en Linux y macOS, y `;` en Windows. El archivo temporal `fuentes.txt` puede borrarse después de compilar.
+**Diferencia entre sistemas:** solo cambia la forma de definir las variables de entorno; los comandos de Maven son los mismos. Si Maven no está instalado, usar el panel **Maven** de IntelliJ (`Plugins > javafx > javafx:run`).
 
-> Si las variables de entorno no están definidas, aparecerá un error de conexión (ver [Solución de problemas](#12-solución-de-problemas)). Las carpetas `out/` y los `.jar` están excluidos por `.gitignore`.
+> Si las variables de entorno no están definidas, la aplicación mostrará una alerta de error de conexión (ver [Solución de problemas](#12-solución-de-problemas)). La carpeta `target/` está excluida por `.gitignore`.
 
 ### 7.6 Uso de la aplicación
-
-Al iniciar, se muestra el menú principal:
-
-```
---- INSTITUTO ---
-1. Iniciar sesion | 2. Salir
-```
-
-1. Elegir `1`, escribir el usuario y la contraseña de alguna de las [cuentas de prueba](#8-cuentas-de-prueba).
-2. El sistema recupera el perfil desde MySQL y abre el menú correspondiente (**estudiante** o **profesor**).
-3. Como **profesor**: ver estudiantes (`1`) y asignaturas (`2`) para conocer los ID, registrar una nota (`3`) escribiendo ID de estudiante, ID de asignatura y la nota con punto decimal (ej. `9.5`), y ver todas las notas (`4`). Con `5` se cierra la sesión.
-4. Como **estudiante**: ver sus notas (`1`) o cerrar sesión (`2`).
-5. Tras cerrar sesión se vuelve al menú principal y se puede ingresar con otra cuenta. La opción `2` del menú principal termina el programa.
 
 ## 8. Cuentas de prueba
 
@@ -433,15 +677,29 @@ Todas son **ficticias** y solo sirven para pruebas locales.
 
 | Usuario | Contraseña | Perfil | Estudiante asociado |
 |---|---|---|---|
-| `ana` | `ana123` | ESTUDIANTE | Ana |
-| `luis` | `luis123` | ESTUDIANTE | Luis |
 | `profesor` | `profe123` | PROFESOR | — |
+| `profesor2` | `profe456` | PROFESOR | — |
+| `ana` | `ana123` | ESTUDIANTE | Ana Lopez |
+| `luis` | `luis123` | ESTUDIANTE | Luis Perez |
+| `carlos` | `carlos123` | ESTUDIANTE | Carlos Mendoza |
+| `maria` | `maria123` | ESTUDIANTE | Maria Gonzalez |
+| `pedro` | `pedro123` | ESTUDIANTE | Pedro Ramirez |
+| `david` | `david123` | ESTUDIANTE | David Mendez |
+| `diego` | `diego123` | ESTUDIANTE | Diego Castillo |
+| `valeria` | `valeria123` | ESTUDIANTE | Valeria Morales |
 
 ```sql
-INSERT INTO usuarios (usuario, contrasena, perfil, estudiante_id)
-VALUES ('ana',      SHA2('ana123',256),   'ESTUDIANTE', 1),
-       ('luis',     SHA2('luis123',256),  'ESTUDIANTE', 2),
-       ('profesor', SHA2('profe123',256), 'PROFESOR',   NULL);
+INSERT INTO usuarios (usuario, contrasena, perfil, estudiante_id) VALUES
+('profesor',  SHA2('profe123',256),   'PROFESOR',   NULL),
+('profesor2', SHA2('profe456',256),   'PROFESOR',   NULL),
+('ana',       SHA2('ana123',256),     'ESTUDIANTE', 1),
+('luis',      SHA2('luis123',256),    'ESTUDIANTE', 2),
+('carlos',    SHA2('carlos123',256),  'ESTUDIANTE', 3),
+('maria',     SHA2('maria123',256),   'ESTUDIANTE', 4),
+('pedro',     SHA2('pedro123',256),   'ESTUDIANTE', 5),
+('david',     SHA2('david123',256),   'ESTUDIANTE', 6),
+('diego',     SHA2('diego123',256),   'ESTUDIANTE', 7),
+('valeria',   SHA2('valeria123',256), 'ESTUDIANTE', 8);
 ```
 
 ## 9. Permisos por perfil
@@ -457,148 +715,21 @@ VALUES ('ana',      SHA2('ana123',256),   'ESTUDIANTE', 1),
 
 Reglas de diseño:
 
-- El filtro de `consultarMisNotas` usa el **ID de la sesión** (`usuario.getEstudianteId()`); nunca se pide un ID al estudiante.
-- El profesor que registra la nota se obtiene de la **sesión** (`usuario.getId()`); no se selecciona por teclado.
-- Cada método del DAO valida el perfil y responde `Acceso denegado` si no corresponde.
-
 ### Menús
-
-```
-ESTUDIANTE: ana
-1. Mis notas | 2. Cerrar sesion
-```
-
-```
-PROFESOR: profesor
-1. Estudiantes | 2. Asignaturas
-3. Registrar nota | 4. Ver notas | 5. Salir
-```
 
 ## 10. Resultados de las pruebas
 
-**Escenario base:** iniciar sesión como `profesor / profe123`, registrar **9.50** para Ana y **8.00** para Luis en *Programación Orientada a Objetos* (con los ID reales), consultar todas las notas, cerrar sesión e ingresar como `ana / ana123`.
-
-Salida esperada para Ana (la nota de Luis **no** debe aparecer):
-
-```
-ESTUDIANTE: ana
-1. Mis notas | 2. Cerrar sesion
-1
-Programacion Orientada a Objetos | 9.5
-```
-
 ### Lista de verificación
-
-| # | Prueba | Resultado esperado | Estado |
-|---|---|---|:---:|
-| 1 | Usuario o contraseña incorrectos | Mensaje `Credenciales incorrectas`; no se accede a ningún menú | [✔️ P1](evidencias/01_login_error.jpg) |
-| 2 | Profesor lista estudiantes y asignaturas | El sistema muestra las tablas correctamente con sus IDs y datos | [✔️ P2](evidencias/02_lista_estudiantes_asignaturas.jpg) |
-| 3 | Profesor inserta nota | Registra la nota exitosamente y confirma con `Notas registradas: 1` | [✔️ P3](evidencias/03_registro_nota.png) |
-| 4 | Profesor consulta notas | Visualiza la lista completa de todas las notas del sistema | [✔️ P4](evidencias/04_consultar_notas.png) |
-| 5 | Ana y Luis consultan sus notas | Cada uno ve únicamente sus propias notas, sin acceso a las del otro | [✔️ P5](evidencias/05_estudiante_consulta_nota.png) |
-| 6 | Nota `-1`, `11` o `NaN` | Rechazada con el mensaje `Calificación incorrecta` | [✔️ P6](evidencias/06_nota_invalida.png) |
-| 7 | ID de estudiante o asignatura inexistente | MySQL rechaza la inserción por clave foránea (Foreign Key) | [✔️ P7](evidencias/07_ID_estudiante_inexistente.png) |
-| 8 | Nota duplicada (mismo estudiante y asignatura) | MySQL rechaza la segunda inserción por restricción `UNIQUE` | [✔️ P8](evidencias/08_nota_duplicada.png) |
-| 9 | Entrada no numérica en el menú | Mensaje `Ingrese un número válido` y el menú continúa sin cerrarse | [✔️ P9](evidencias/09_entrada_no_numerica.png) |
-| 10 | Cerrar sesión | Vuelve al menú inicial y permite ingresar con otro perfil | [✔️ P10](evidencias/10_cerrar_sesion.png) |
-| 11 | Persistencia | Tras cerrar y volver a ejecutar Java, `SELECT * FROM notas;` conserva los datos | [✔️ P11](evidencias/11_persistencia_mysql.png) |
-
 
 ## Evidencia
 
-Salida de consola **esperada** para cada prueba. Las capturas reales de la ejecución se encuentran adjuntas en cada caso y guardadas en la carpeta [`evidencias/`](evidencias/).
+Comportamiento **esperado** en pantalla para cada prueba. Las capturas reales de la ejecución se guardan en la carpeta [`capturas/`](capturas/) (las del taller de consola permanecen en [`evidencias/`](evidencias/)).
 
-**1. Credenciales incorrectas**
-```
---- INSTITUTO ---
-1. Iniciar sesion | 2. Salir
-   1
-   Usuario: ana
-   Contrasena: clave_erronea
-   Credenciales incorrectas
-```
+Verificación de persistencia en MySQL:
 
-**2. Profesor lista estudiantes y asignaturas**
-
-```
-PROFESOR: profesor
-1. Estudiantes | 2. Asignaturas
-   1
-   --- LISTA DE ESTUDIANTES ---
-   ID: 1 | Ana Lopez | Carrera: Software | Promedio: 9.2
-   ID: 2 | Luis Perez | Carrera: Redes | Promedio: 8.5
-   ...
-```
-
-**3. Profesor registra nota**
-```
-PROFESOR: profesor
-1. Estudiantes | 2. Asignaturas
-3. Registrar nota | 4. Ver notas | 5. Salir
-   3
-   ID estudiante: 1
-   ID asignatura: 3
-   Nota (usar punto decimal): 8.5
-   Notas registradas: 1
-```
-
-**4. Profesor consulta todas las notas**
-```
-4
-Ana Lopez | Programacion Orientada a Objetos | 9.5
-Luis Perez | Programacion Orientada a Objetos | 8.0
-Ana Lopez | Estructura de Datos | 8.5
-```
-
-**5. Estudiante consulta solo sus notas** (ejemplo con Ana)
-
-```
-ESTUDIANTE: ana
-1. Mis notas | 2. Cerrar sesion
-   1
-   Programacion Orientada a Objetos | 9.5
-   Estructura de Datos | 8.5
-```
-
-**6. Nota inválida** (`-1`, `11` o `NaN`)
-
-```
-Nota (usar punto decimal): 11
-Calificacion incorrecta
-```
-
-**7. ID inexistente** (clave foránea)
-
-```
-ID estudiante: 99
-ID asignatura: 1
-Nota (usar punto decimal): 7
-Error SQL: Cannot add or update a child row: a foreign key constraint fails ...
-```
-
-**8. Nota duplicada** (`UNIQUE`)
-```
-Error SQL: Duplicate entry '1-1' for key 'notas.estudiante_id'
-```
-
-**9. Entrada no numérica**
-```
-ID estudiante: abc
-Error: Debes ingresar un número válido.
-```
-
-**10. Cierre de sesión**
-
-```
---- INSTITUTO ---
-1. Iniciar sesion | 2. Salir
-```
-
-**11. Persistencia en MySQL**
 ```sql
 SELECT * FROM notas;
 ```
-
 
 Las filas registradas siguen presentes después de cerrar y volver a ejecutar la aplicación.
 
@@ -608,22 +739,30 @@ Las filas registradas siguen presentes después de cerrar y volver a ejecutar la
 - **Contraseñas con hash:** se guardan con `SHA2(...,256)` y la comparación se hace en la base de datos. `Usuario` representa la sesión y **no contiene la contraseña**.
 - **Credenciales fuera del código:** se leen desde variables de entorno.
 - **Recursos JDBC:** `try-with-resources` cierra conexiones, sentencias y resultados aunque ocurra un error.
-- **Validación en dos capas:** la nota se valida en Java (`0 ≤ nota ≤ 10`, lo que también rechaza `NaN`) y en MySQL con `CHECK`.
+- **Autorización en dos niveles:** cada controlador comprueba la sesión y el perfil, y cada método del DAO vuelve a validarlo; el perfil proviene de MySQL y no de la interfaz.
+- **Sesión:** `Sesion` conserva solo el usuario autenticado; al cerrar sesión se elimina la referencia y no se puede volver a pantallas anteriores sin autenticarse.
+- **Validación en dos capas:** la nota se valida en Java (numérica, finita y `0 ≤ nota ≤ 10`, lo que también rechaza `NaN`) y en MySQL con `CHECK` y `UNIQUE(estudiante_id, asignatura_id)`.
+- **Errores controlados:** los fallos de conexión, datos numéricos, duplicados e integridad referencial se muestran con `Label` o `Alert` sin cerrar la aplicación.
 
 >`SHA2` es una **simplificación didáctica**. En un sistema real se debe usar **Argon2id, bcrypt o PBKDF2 con salt**. No utilizar datos ni contraseñas reales.
 
 ## 12. Solución de problemas
 | Mensaje | Causa probable | Qué revisar |
 |---|---|---|
-| `No suitable driver` | Falta el driver | Agregar Connector/J en *File > Project Structure > Libraries* o incluir `lib/*` en el classpath |
+| `No suitable driver` | Falta el driver o el módulo no lo declara | Verificar la dependencia `mysql-connector-j` en `pom.xml`, recargar Maven y revisar `module-info.java` (`requires com.mysql.cj`) |
 | `Access denied for user` | Credenciales incorrectas | Revisar `MYSQL_USER` y `MYSQL_PASSWORD` en la configuración de ejecución o en la terminal |
 | `Communications link failure` | Servidor apagado o puerto distinto | Iniciar MySQL (en MySQL Workbench o XAMPP) y comprobar el puerto 3306 |
-| `Unknown database 'instituto'` | Base de datos no creada | Crear la base y ejecutar `sql/instituto.sql` en **MySQL Workbench** o en **XAMPP (phpMyAdmin)** |
+| `Unknown database 'instituto'` | Base de datos no creada | Ejecutar `sql/instituto.sql` en **MySQL Workbench** o en **XAMPP (phpMyAdmin)** |
 | `Table 'instituto.usuarios' doesn't exist` | Script SQL no ejecutado | Ejecutar `sql/instituto.sql` en **MySQL Workbench** o en **XAMPP (phpMyAdmin)** |
 | Siempre aparece `Credenciales incorrectas` | Cuentas no cargadas o contraseña mal escrita | Verificar `SELECT * FROM usuarios;` y los datos de [cuentas de prueba](#8-cuentas-de-prueba) |
 | Las restricciones `CHECK` no se aplican | MySQL anterior a 8.0.16 | Actualizar a MySQL 8.0.16 o posterior (tanto en Workbench como en XAMPP) |
+| `Error: JavaFX runtime components are missing` | Se ejecutó `HelloApplication` sin el módulo JavaFX | Ejecutar desde `Launcher` o con `mvn javafx:run` |
+| `LoadException: Location is not set` / `javafx.fxml.LoadException` | Ruta o nombre del `.fxml` incorrecto, o recursos sin copiar | Revisar que los `.fxml` estén en `src/main/resources/ec/edu/esfot/instituto/` y ejecutar `mvn clean compile` |
+| `Cannot invoke ... because "this.tabla" is null` | `fx:id` del FXML distinto del atributo `@FXML` del controlador | Comparar los `fx:id` en Scene Builder con los nombres en el controlador |
+| `module ... does not open ... to javafx.fxml` | Paquete de controladores o modelos no abierto en `module-info.java` | Agregar `opens ec.edu.esfot.instituto.controladores to javafx.fxml;` y `opens ec.edu.esfot.instituto.modelos to javafx.base;` |
 ---
 > ***Autor:** Melva Suarez*  
 > ***Link repositorio:** [Instituto](https://github.com/MelvaSuarez29/instituto-jdbc-login.git)*   
-> El siguiente proyecto se realizó con fines académicos e implementa autenticación por usuario y contraseña, autorización por perfil (estudiante y profesor) y registro de calificaciones en consola con Java, JDBC y MySQL. No incluye datos ni credenciales reales. El promedio
-> anterior de los estudiantes no se actualiza en este taller.
+> El siguiente proyecto se realizó con fines académicos e implementa autenticación por usuario y contraseña, autorización por perfil 
+> (estudiante y profesor) y registro de calificaciones con interfaz gráfica en JavaFX, JDBC y MySQL.
+> No incluye datos ni credenciales reales. El promedio anterior de los estudiantes no se actualiza en este taller.
