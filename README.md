@@ -2,7 +2,7 @@
   <h1 style="border-bottom: none; margin-bottom: 0;">Escuela Politécnica Nacional - EPN</h1>
   <h2 style="border-bottom: none; margin-top: 0; margin-bottom: 0;">Escuela de Formación de Tecnólogos - ESFOT</h2>
   <h3 style="margin-top: 10px;">Sistema académico con login</h3>
-  <h3 style="margin-top: 10px;">Instituto JDBC Login</h3>
+  <h3 style="margin-top: 10px;">Interfaz gráfica JavaFX</h3>
 </div>
 
 > **Estudiante:** Melva Patricia Suarez C.  
@@ -22,12 +22,12 @@
 5. [Instalación del driver MySQL Connector/J](#5-instalación-del-driver-mysql-connectorj)
 6. [Variables de entorno](#6-variables-de-entorno)
 7. [Ejecución](#7-ejecución)
-   - [7.1 Clonar el repositorio](#71-clonar-el-repositorio)
-   - [7.2 Preparar la base de datos](#72-preparar-la-base-de-datos)
-   - [7.3 Agregar el driver](#73-agregar-el-driver)
-   - [7.4 Ejecutar con IntelliJ IDEA](#74-ejecutar-con-intellij-idea)
-   - [7.5 Ejecutar desde la terminal](#75-ejecutar-desde-la-terminal-windows-macos-y-linux)
-   - [7.6 Uso de la aplicación](#76-uso-de-la-aplicación)
+    - [7.1 Clonar el repositorio](#71-clonar-el-repositorio)
+    - [7.2 Preparar la base de datos](#72-preparar-la-base-de-datos)
+    - [7.3 Agregar el driver](#73-agregar-el-driver)
+    - [7.4 Ejecutar con IntelliJ IDEA](#74-ejecutar-con-intellij-idea)
+    - [7.5 Ejecutar desde la terminal](#75-ejecutar-desde-la-terminal-windows-macos-y-linux)
+    - [7.6 Uso de la aplicación](#76-uso-de-la-aplicación)
 8. [Cuentas de prueba](#8-cuentas-de-prueba)
 9. [Permisos por perfil](#9-permisos-por-perfil)
 10. [Resultados de las pruebas](#10-resultados-de-las-pruebas)
@@ -40,8 +40,8 @@ Este proyecto evoluciona el sistema **Instituto** de consola (taller anterior) a
 
 - **Autenticación (RF01):** ventana de inicio de sesión con `TextField`, `PasswordField`, botones **Ingresar** y **Limpiar** y mensajes de validación. Las credenciales se verifican contra MySQL; las credenciales incorrectas no cierran la aplicación.
 - **Navegación según perfil (RF02):** el perfil se obtiene de la base de datos, nunca de una elección del usuario.
-   - **ESTUDIANTE:** consulta únicamente sus notas y cierra sesión.
-   - **PROFESOR:** consulta estudiantes y asignaturas, registra notas, consulta todas las notas y cierra sesión.
+    - **ESTUDIANTE:** consulta únicamente sus notas y cierra sesión.
+    - **PROFESOR:** consulta estudiantes y asignaturas, registra notas, consulta todas las notas y cierra sesión.
 - **Consultas con `TableView` (RF04, RF06, RF07, RF10):** notas del estudiante, estudiantes, asignaturas y consulta general de notas con `JOIN` (nombres en lugar de identificadores).
 - **Registro de calificaciones (RF08, RF09):** formulario con dos `ComboBox` cargados dinámicamente desde MySQL, campo de calificación, botones **Registrar** y **Limpiar** y mensajes con `Label`/`Alert`. Valida estudiante y asignatura seleccionados, nota numérica y finita entre 0 y 10, nota duplicada y perfil PROFESOR.
 - **Cierre de sesión (RF11):** elimina la sesión, regresa al login con los campos limpios y no permite volver a pantallas anteriores sin autenticarse.
@@ -91,7 +91,7 @@ Instituto/
 │   └── 20_mysql_no_disponible.png
 ├── diagram/
 │   ├── Diagrama_instituto.png                 <- diagrama de la versión de consola
-│   └── Diagrama_instituto-JavaFx.drawio.png   <- diagrama UML JavaFX (imagen)
+│   └── Diagrama_instituto-JavaFx.drawio.png   <- diagrama UML JavaFX 
 ├── evidencias/                                <- capturas del taller anterior (consola)
 ├── sql/
 │   └── instituto.sql
@@ -114,17 +114,14 @@ Instituto/
 │       │       │   ├── EstudianteDAO.java
 │       │       │   ├── NotaDAO.java
 │       │       │   └── UsuarioDAO.java
-│       │       ├── controladores/
-│       │       │   ├── LoginController.java
-│       │       │   ├── MenuEstudianteController.java
-│       │       │   ├── MenuProfesorController.java
-│       │       │   ├── EstudiantesController.java
-│       │       │   ├── AsignaturasController.java
-│       │       │   ├── RegistrarNotaController.java
-│       │       │   └── NotasController.java
-│       │       └── util/
-│       │           ├── Sesion.java
-│       │           └── Navegador.java
+│       │       └── controladores/
+│       │           ├── LoginController.java
+│       │           ├── MenuEstudianteController.java
+│       │           ├── MenuProfesorController.java
+│       │           ├── EstudiantesController.java
+│       │           ├── AsignaturasController.java
+│       │           ├── RegistrarNotaController.java
+│       │           └── NotasController.java
 │       └── resources/ec/edu/esfot/instituto/
 │           ├── login-view.fxml
 │           ├── estudiante-menu-view.fxml
@@ -142,9 +139,9 @@ Instituto/
 ## 📐 Arquitectura y Diagrama UML
 
 > El diseño sigue un patrón por capas para separar las responsabilidades:  
-> Diagrama [Instituto JavaFX](diagram/Diagrama_instituto-JavaFx.drawio.png)  
-> **Arquitectura por capas:**   
-> **Usuario → FXML → Controladores JavaFX → DAO → `conectorMysql` (JDBC) → MySQL**.
+Diagrama [Instituto JavaFX](diagram/Diagrama_instituto-JavaFx.drawio.png) 
+
+> **Arquitectura por capas:** **Usuario → FXML → Controladores JavaFX → DAO → `conectorMysql` (JDBC) → MySQL**.
 > Los controladores y los DAO utilizan los modelos.
 
 ```mermaid
@@ -157,7 +154,9 @@ classDiagram
         }
         class HelloApplication {
             <<Application>>
+            -Stage stage$
             +start(Stage stage) void
+            +cambiarVista(String fxml, String titulo)$ T
         }
     }
 
@@ -201,7 +200,8 @@ classDiagram
             -Label lblBienvenida
             -Label lblUsuario
             -Label lblPerfil
-            +initialize() void
+            -Usuario usuario
+            +setUsuario(Usuario u) void
             +consultarNotas() void
             +cerrarSesion() void
         }
@@ -210,7 +210,8 @@ classDiagram
             -Label lblBienvenida
             -Label lblUsuario
             -Label lblPerfil
-            +initialize() void
+            -Usuario usuario
+            +setUsuario(Usuario u) void
             +abrirEstudiantes() void
             +abrirAsignaturas() void
             +abrirRegistrarNota() void
@@ -223,7 +224,9 @@ classDiagram
             -TableColumn colId, colNombre, colApellido
             -TableColumn colCarrera, colEdad, colPromedio
             -EstudianteDAO dao
+            -Usuario usuario
             +initialize() void
+            +setUsuario(Usuario u) void
             +volver() void
         }
         class AsignaturasController {
@@ -231,7 +234,9 @@ classDiagram
             -TableView~Asignatura~ tabla
             -TableColumn colId, colNombre, colCreditos
             -AsignaturaDAO dao
+            -Usuario usuario
             +initialize() void
+            +setUsuario(Usuario u) void
             +volver() void
         }
         class RegistrarNotaController {
@@ -243,7 +248,8 @@ classDiagram
             -EstudianteDAO estudianteDAO
             -AsignaturaDAO asignaturaDAO
             -NotaDAO notaDAO
-            +initialize() void
+            -Usuario usuario
+            +setUsuario(Usuario u) void
             -cargarCombos() void
             +registrar() void
             -leerCalificacion() double
@@ -255,25 +261,10 @@ classDiagram
             -TableView~Nota~ tabla
             -TableColumn colEstudiante, colAsignatura, colCalificacion
             -NotaDAO dao
+            -Usuario usuario
             +initialize() void
+            +setUsuario(Usuario u) void
             +volver() void
-        }
-    }
-
-    namespace util {
-        class Sesion {
-            <<utility>>
-            -Usuario usuarioActual$
-            +setUsuarioActual(Usuario u)$ void
-            +getUsuarioActual()$ Usuario
-            +haySesion()$ boolean
-            +esPerfil(String perfil)$ boolean
-            +cerrar()$ void
-        }
-        class Navegador {
-            <<utility>>
-            +cambiarVista(Node origen, String fxml, String titulo)$ void
-            +mostrarAlerta(AlertType tipo, String titulo, String msg)$ void
         }
     }
 
@@ -383,21 +374,21 @@ classDiagram
     RegistrarNotaController ..> NotaDAO : registra
     NotasController ..> NotaDAO : consulta
 
-    %% Controladores -> utilidades (sesión y navegación)
-    LoginController ..> Sesion : inicia sesión
-    MenuEstudianteController ..> Sesion : lee / cierra
-    MenuProfesorController ..> Sesion : lee / cierra
-    EstudiantesController ..> Sesion : valida perfil
-    AsignaturasController ..> Sesion : valida perfil
-    RegistrarNotaController ..> Sesion : profesor de la sesión
-    NotasController ..> Sesion : perfil e ID de sesión
-    LoginController ..> Navegador
-    MenuEstudianteController ..> Navegador
-    MenuProfesorController ..> Navegador
-    EstudiantesController ..> Navegador
-    AsignaturasController ..> Navegador
-    RegistrarNotaController ..> Navegador
-    NotasController ..> Navegador
+    %% Navegación y sesión: cada pantalla recibe el Usuario autenticado
+    LoginController ..> HelloApplication : cambiarVista()
+    MenuEstudianteController ..> HelloApplication : cambiarVista()
+    MenuProfesorController ..> HelloApplication : cambiarVista()
+    EstudiantesController ..> HelloApplication : cambiarVista()
+    AsignaturasController ..> HelloApplication : cambiarVista()
+    RegistrarNotaController ..> HelloApplication : cambiarVista()
+    NotasController ..> HelloApplication : cambiarVista()
+    LoginController ..> Usuario : lo obtiene del login
+    MenuEstudianteController ..> Usuario : setUsuario
+    MenuProfesorController ..> Usuario : setUsuario
+    EstudiantesController ..> Usuario : setUsuario
+    AsignaturasController ..> Usuario : setUsuario
+    RegistrarNotaController ..> Usuario : profesor responsable
+    NotasController ..> Usuario : setUsuario
 
     %% DAO -> conexión -> base de datos
     UsuarioDAO ..> conectorMysql : usa
@@ -422,10 +413,9 @@ classDiagram
 
 | Paquete | Responsabilidad |
 |---|---|
-| `arranque` (raíz) | `Launcher` inicia JavaFX; `HelloApplication` carga `login-view.fxml`. |
+| `arranque` (raíz) | `Launcher` inicia JavaFX; `HelloApplication` conserva el `Stage`, carga `login-view.fxml` y ofrece `cambiarVista(...)` para navegar entre pantallas. |
 | `vistas_fxml` (resources) | Siete interfaces editables en Scene Builder, cada una con su `fx:controller`. |
-| `controladores` | Eventos de la interfaz; validan entradas y perfil y llaman a los DAO. No contienen SQL. |
-| `util` | `Sesion` guarda el usuario autenticado; `Navegador` cambia de vista y muestra alertas. |
+| `controladores` | Eventos de la interfaz; reciben el `Usuario` autenticado con `setUsuario(Usuario)`, validan entradas y perfil y llaman a los DAO. No contienen SQL. |
 | `dao` | Acceso a datos con `PreparedStatement` y `try-with-resources`; devuelven objetos o `ArrayList` en lugar de imprimir. |
 | `conexiones` | Conexión a MySQL mediante JDBC, con credenciales tomadas de variables de entorno. |
 | `modelos` | Clases del dominio: `Estudiante`, `Asignatura`, `Usuario` (sesión, sin contraseña) y `Nota`. |
@@ -507,10 +497,11 @@ La carga también puede hacerse desde la terminal; ver [7.2 Preparar la base de 
 
 ## 5. Instalación del driver MySQL Connector/J
 
-En esta versión el driver **no se copia manualmente**: Maven lo descarga como dependencia al abrir el proyecto o al compilar. Dependencias principales del `pom.xml` (versiones de referencia):
+En esta versión el driver **no se copia manualmente**: Maven lo descarga como dependencia al abrir el proyecto o al compilar. Dependencias principales del `pom.xml` (el conector usado es la versión **26.10.0**):
 
 ```xml
 <dependencies>
+    <!-- JavaFX -->
     <dependency>
         <groupId>org.openjfx</groupId>
         <artifactId>javafx-controls</artifactId>
@@ -521,10 +512,11 @@ En esta versión el driver **no se copia manualmente**: Maven lo descarga como d
         <artifactId>javafx-fxml</artifactId>
         <version>21.0.5</version>
     </dependency>
+    <!-- MySQL Connector/J (JDBC) -->
     <dependency>
         <groupId>com.mysql</groupId>
         <artifactId>mysql-connector-j</artifactId>
-        <version>8.4.0</version>
+        <version>26.10.0</version>
     </dependency>
 </dependencies>
 ```
@@ -715,11 +707,27 @@ INSERT INTO usuarios (usuario, contrasena, perfil, estudiante_id) VALUES
 
 Reglas de diseño:
 
+- El perfil se obtiene de la **base de datos**; el usuario no puede elegirlo.
+- El filtro de `consultarMisNotas` usa el **ID de la sesión** (`usuario.getEstudianteId()`); nunca un identificador ingresado o seleccionado por el usuario.
+- El profesor que registra la nota se obtiene de la **sesión** (`usuario.getId()`); no se selecciona en la interfaz.
+- Los permisos se verifican **en la interfaz y en los métodos**: ocultar botones no es suficiente. Cada controlador recibe el usuario autenticado con `setUsuario(Usuario)` y comprueba que exista y que su perfil sea el permitido antes de cargar datos, y cada método del DAO valida el perfil y rechaza la operación (acceso denegado) si no corresponde.
+- El usuario autenticado pasa de una pantalla a otra con `setUsuario(Usuario)`; no hay una clase de sesión aparte. `cerrarSesion()` descarta la referencia y regresa a `login-view.fxml`, y la navegación se hace con `HelloApplication.cambiarVista(...)`.
+- `NotasController` se reutiliza para ambos perfiles: el estudiante ve solo **Asignatura** y **Calificación** propias; el profesor ve **Estudiante**, **Asignatura** y **Calificación** de todas las notas.
+
 ### Menús
+
+
 
 ## 10. Resultados de las pruebas
 
+**Escenario base:** iniciar sesión como `profesor / profe123`, registrar una nota nueva desde el formulario (por ejemplo Diego Castillo en *Física Mecánica*), consultar todas las notas, cerrar sesión e ingresar como `ana / ana123`.
+
+Resultado esperado para Ana (las notas de los demás estudiantes **no** deben aparecer):
+
+
 ### Lista de verificación
+
+> Las capturas se guardan en [`capturas/`](capturas/). Cambiar ⬜ por ✔️ al adjuntar cada evidencia.
 
 ## Evidencia
 
@@ -740,7 +748,7 @@ Las filas registradas siguen presentes después de cerrar y volver a ejecutar la
 - **Credenciales fuera del código:** se leen desde variables de entorno.
 - **Recursos JDBC:** `try-with-resources` cierra conexiones, sentencias y resultados aunque ocurra un error.
 - **Autorización en dos niveles:** cada controlador comprueba la sesión y el perfil, y cada método del DAO vuelve a validarlo; el perfil proviene de MySQL y no de la interfaz.
-- **Sesión:** `Sesion` conserva solo el usuario autenticado; al cerrar sesión se elimina la referencia y no se puede volver a pantallas anteriores sin autenticarse.
+- **Sesión:** el usuario autenticado se entrega a cada pantalla con `setUsuario(Usuario)`; al cerrar sesión se descarta la referencia y no se puede volver a pantallas anteriores sin autenticarse.
 - **Validación en dos capas:** la nota se valida en Java (numérica, finita y `0 ≤ nota ≤ 10`, lo que también rechaza `NaN`) y en MySQL con `CHECK` y `UNIQUE(estudiante_id, asignatura_id)`.
 - **Errores controlados:** los fallos de conexión, datos numéricos, duplicados e integridad referencial se muestran con `Label` o `Alert` sin cerrar la aplicación.
 
@@ -763,6 +771,5 @@ Las filas registradas siguen presentes después de cerrar y volver a ejecutar la
 ---
 > ***Autor:** Melva Suarez*  
 > ***Link repositorio:** [Instituto](https://github.com/MelvaSuarez29/instituto-jdbc-login.git)*   
-> El siguiente proyecto se realizó con fines académicos e implementa autenticación por usuario y contraseña, autorización por perfil 
-> (estudiante y profesor) y registro de calificaciones con interfaz gráfica en JavaFX, JDBC y MySQL.
-> No incluye datos ni credenciales reales. El promedio anterior de los estudiantes no se actualiza en este taller.
+> El siguiente proyecto se realizó con fines académicos e implementa autenticación por usuario y contraseña, autorización por perfil (estudiante y profesor) y registro de calificaciones con interfaz gráfica en JavaFX, JDBC y MySQL. No incluye datos ni credenciales reales. El promedio
+> anterior de los estudiantes no se actualiza en este taller.
