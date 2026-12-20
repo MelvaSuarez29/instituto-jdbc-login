@@ -561,11 +561,38 @@ Esta sección explica cómo obtener el proyecto desde el repositorio y ejecutarl
 
 ### 7.1 Clonar el repositorio
 
-Funciona igual en los tres sistemas (en Windows, usar PowerShell, CMD o Git Bash):
+La versión con interfaz gráfica JavaFX está en la rama **`javafx-migration`**. La rama `master` conserva la versión de consola del taller anterior.
+
+**Opción A: clonar directamente la rama** (funciona igual en Windows, macOS y Linux; en Windows usar PowerShell, CMD o Git Bash):
 
 ```
-git clone https://github.com/MelvaSuarez29/instituto-jdbc-login.git
+git clone -b javafx-migration https://github.com/MelvaSuarez29/instituto-jdbc-login.git
 cd instituto-jdbc-login
+```
+
+**Opción B: clonar solo esa rama** (sin traer el historial de `master`):
+
+```
+git clone -b javafx-migration --single-branch https://github.com/MelvaSuarez29/instituto-jdbc-login.git
+cd instituto-jdbc-login
+```
+
+**Opción C: descargar el ZIP sin Git.** Al extraerlo, la carpeta se llama `instituto-jdbc-login-javafx-migration` (no incluye el historial de commits):
+
+- Ver la rama en GitHub: <https://github.com/MelvaSuarez29/instituto-jdbc-login/tree/javafx-migration>
+- Descargar el ZIP de la rama: <https://github.com/MelvaSuarez29/instituto-jdbc-login/archive/refs/heads/javafx-migration.zip>
+
+Si el repositorio ya estaba clonado, cambiar a la rama con:
+
+```
+git fetch origin
+git checkout javafx-migration
+```
+
+Verificar que se está en la rama correcta (debe mostrar `javafx-migration`):
+
+```
+git branch --show-current
 ```
 
 ### 7.2 Preparar la base de datos
