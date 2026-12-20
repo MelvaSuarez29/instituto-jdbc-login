@@ -6,7 +6,7 @@ import java.sql.SQLException;
 
 public class conectorMysql {
     private static final String url = "jdbc:mysql://127.0.0.1:3306/instituto";
-    private static final String usuario = System.getenv("MYSQL_USER");
+    private static final String usuario =  System.getenv("MYSQL_USER");
     private static final String contrasena = System.getenv("MYSQL_PASSWORD");
 
     public static Connection conectar() throws SQLException {

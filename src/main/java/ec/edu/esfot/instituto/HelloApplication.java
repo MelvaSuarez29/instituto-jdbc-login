@@ -49,7 +49,7 @@ public class HelloApplication extends Application {
     }
     public static void regresarLogin(Node origen ){
         try{
-            FXMLLoader fxmlLoader = new FXMLLoader( HelloApplication.class.getResource("/login.fxml"));
+            FXMLLoader fxmlLoader = new FXMLLoader( HelloApplication.class.getResource("/login-view.fxml"));
             Scene scene = new Scene(fxmlLoader.load(), 420,340);
             Stage stage = (Stage) origen.getScene().getWindow();
             stage.setScene(scene);
@@ -64,7 +64,7 @@ public class HelloApplication extends Application {
 
     @Override
     public void start(Stage primaryStage) throws Exception {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/login.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/login-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 420,340);
         Stage stage = (Stage) primaryStage;
         stage.setTitle("Sistema Académico - Inicio de Sesión");
