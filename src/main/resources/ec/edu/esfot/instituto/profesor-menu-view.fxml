@@ -1,13 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.text.Font?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="540.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ec.edu.esfot.instituto.controladores.MenuProfesorController">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="540.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ec.edu.esfot.instituto.controladores.MenuProfesorController">
    <children>
       <HBox layoutX="-2.0" prefHeight="62.0" prefWidth="542.0" style="-fx-background-color: linear-gradient(to top, #1f3a5f 0%, #16294a 60%, #0e1c33 100%);">
          <children>
@@ -23,12 +20,12 @@
             <Font name="System Bold" size="24.0" />
          </font>
       </Label>
-      <Label fx:id="lblusuario" layoutX="62.0" layoutY="146.0" prefHeight="20.0" prefWidth="385.0" text="Usuario: ">
+      <Label fx:id="lblusuario" layoutX="62.0" layoutY="146.0" prefHeight="20.0" prefWidth="385.0" text="Usuario:    ">
          <font>
             <Font size="14.0" />
          </font>
       </Label>
-      <Label fx:id="lblperfil" layoutX="63.0" layoutY="180.0" prefHeight="20.0" prefWidth="385.0" text="Perfil: ">
+      <Label fx:id="lblperfil" layoutX="63.0" layoutY="180.0" prefHeight="20.0" prefWidth="385.0" text="Perfil:     ">
          <font>
             <Font size="14.0" />
          </font>

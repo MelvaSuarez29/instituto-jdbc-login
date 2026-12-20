@@ -11,15 +11,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class EstudianteDAO {
+
     public List<Estudiante> consultarEstudiantes() throws SQLException {
         List<Estudiante> lisEstudiantes = new ArrayList<>();
+        String sql = "SELECT id, nombre, apellido, carrera, edad, promedio "
+                + "FROM estudiantes ORDER BY id";
 
-        String sql = "SELECT id, nombre, apellido, carrera, edad, promedio FROM estudiante ORDER BY id";
-        try(Connection conexion = conectorMysql.conectar();
-            PreparedStatement ps = conexion.prepareStatement(sql);
-            ResultSet rs = ps.executeQuery();){
-
-            while(rs.next()){
+        try (Connection conexion = conectorMysql.conectar();
+             PreparedStatement ps = conexion.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
                 lisEstudiantes.add(buscar(rs));
             }
         }
@@ -27,17 +28,18 @@ public class EstudianteDAO {
     }
 
     public Estudiante buscarPorId(Integer id) throws SQLException {
-        String sql = "SELECT  id, nombre, apellido, carrera, edad, promedio FROM estudiante WHERE id = ?";
+        String sql = "SELECT id, nombre, apellido, carrera, edad, promedio "
+                + "FROM estudiantes WHERE id = ?";
 
-        try(Connection conexion = conectorMysql.conectar();
-        PreparedStatement ps = conexion.prepareStatement(sql);){
+        try (Connection conexion = conectorMysql.conectar();
+             PreparedStatement ps = conexion.prepareStatement(sql)) {
             ps.setInt(1, id);
-
-            try (ResultSet rs = ps.executeQuery()){
+            try (ResultSet rs = ps.executeQuery()) {
                 return rs.next() ? buscar(rs) : null;
             }
         }
     }
+
     private Estudiante buscar(ResultSet rs) throws SQLException {
         Estudiante estudiante = new Estudiante();
         estudiante.setId(rs.getInt("id"));
@@ -45,7 +47,7 @@ public class EstudianteDAO {
         estudiante.setApellido(rs.getString("apellido"));
         estudiante.setCarrera(rs.getString("carrera"));
         estudiante.setEdad(rs.getInt("edad"));
-        estudiante.setPromedio(rs.getInt("promedio"));
+        estudiante.setPromedio(rs.getDouble("promedio"));
         return estudiante;
     }
 }

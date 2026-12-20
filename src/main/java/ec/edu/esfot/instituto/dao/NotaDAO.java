@@ -13,10 +13,11 @@ import java.util.List;
 public class NotaDAO {
 
     public int registrar(Nota n) throws SQLException {
-        String sql = "INSERT INTO notas (estudiante_id, asignatura_id, profesor_id, calificacion)" +
-                "VALUES (?, ?, ?, ?)";
-        try(Connection conexion = conectorMysql.conectar();
-        PreparedStatement ps = conexion.prepareStatement(sql)){
+        String sql = "INSERT INTO notas (estudiante_id, asignatura_id, profesor_id, calificacion) "
+                + "VALUES (?, ?, ?, ?)";
+
+        try (Connection conexion = conectorMysql.conectar();
+             PreparedStatement ps = conexion.prepareStatement(sql)) {
             ps.setInt(1, n.getEstudianteId());
             ps.setInt(2, n.getAsignaturaId());
             ps.setInt(3, n.getProfesorId());
@@ -24,15 +25,16 @@ public class NotaDAO {
             return ps.executeUpdate();
         }
     }
-    public boolean existeNota(int estudianteId, int asignaturaId, int profesorId, double calificacion) throws SQLException {
-        String sql = "SELECT COUNT(*) FROM notas WHERE estudiante_id = ? AND asignatura_id = ?";
 
-        try(Connection conexion = conectorMysql.conectar();
-        PreparedStatement ps = conexion.prepareStatement(sql)){
+    public boolean existeNota(int estudianteId, int asignaturaId) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM notas "
+                + "WHERE estudiante_id = ? AND asignatura_id = ?";
+
+        try (Connection conexion = conectorMysql.conectar();
+             PreparedStatement ps = conexion.prepareStatement(sql)) {
             ps.setInt(1, estudianteId);
             ps.setInt(2, asignaturaId);
-
-            try(ResultSet rs = ps.executeQuery()){
+            try (ResultSet rs = ps.executeQuery()) {
                 return rs.next() && rs.getInt(1) > 0;
             }
         }
@@ -46,11 +48,12 @@ public class NotaDAO {
                 + "JOIN asignaturas a ON n.asignatura_id = a.id "
                 + "WHERE n.estudiante_id = ? "
                 + "ORDER BY a.nombre";
-        try(Connection conexion = conectorMysql.conectar();
-        PreparedStatement ps = conexion.prepareStatement(sql)){
+
+        try (Connection conexion = conectorMysql.conectar();
+             PreparedStatement ps = conexion.prepareStatement(sql)) {
             ps.setInt(1, estudianteId);
-            try(ResultSet rs = ps.executeQuery()){
-                while(rs.next()){
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
                     Nota nota = new Nota();
                     nota.setId(rs.getInt("id"));
                     nota.setEstudianteId(rs.getInt("estudiante_id"));
@@ -75,11 +78,12 @@ public class NotaDAO {
                 + "JOIN estudiantes e ON n.estudiante_id = e.id "
                 + "JOIN asignaturas a ON n.asignatura_id = a.id "
                 + "ORDER BY e.apellido, e.nombre, a.nombre";
-        try(Connection conexion = conectorMysql.conectar();
-        PreparedStatement ps = conexion.prepareStatement(sql);
-        ResultSet rs = ps.executeQuery()){
 
-            while(rs.next()){
+        try (Connection conexion = conectorMysql.conectar();
+             PreparedStatement ps = conexion.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
                 Nota nota = new Nota();
                 nota.setId(rs.getInt("id"));
                 nota.setEstudianteId(rs.getInt("estudiante_id"));
@@ -88,6 +92,7 @@ public class NotaDAO {
                 nota.setCalificacion(rs.getDouble("calificacion"));
                 nota.setEstudianteNombre(rs.getString("estudiante_nombre"));
                 nota.setAsignaturaNombre(rs.getString("asignatura_nombre"));
+                notas.add(nota);
             }
         }
         return notas;

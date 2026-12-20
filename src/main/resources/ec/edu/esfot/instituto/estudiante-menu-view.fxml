@@ -17,12 +17,12 @@
             <Font name="System Bold" size="22.0" />
          </font>
       </Label>
-      <Label fx:id="lblusuario" layoutX="77.0" layoutY="161.0" prefHeight="20.0" prefWidth="340.0" text="Usuario: ">
+      <Label fx:id="lblusuario" layoutX="77.0" layoutY="161.0" prefHeight="20.0" prefWidth="340.0" text="Usuario:    ">
          <font>
             <Font size="14.0" />
          </font>
       </Label>
-      <Label fx:id="lblperfil" layoutX="77.0" layoutY="190.0" prefHeight="20.0" prefWidth="340.0" text="Perfil: ">
+      <Label fx:id="lblperfil" layoutX="77.0" layoutY="190.0" prefHeight="20.0" prefWidth="340.0" text="Perfil:    ">
          <font>
             <Font size="14.0" />
          </font>

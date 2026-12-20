@@ -5,6 +5,7 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
+import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -49,8 +50,8 @@ public class HelloApplication extends Application {
     }
     public static void regresarLogin(Node origen ){
         try{
-            FXMLLoader fxmlLoader = new FXMLLoader( HelloApplication.class.getResource("/login-view.fxml"));
-            Scene scene = new Scene(fxmlLoader.load(), 420,340);
+            FXMLLoader fxmlLoader = new FXMLLoader( HelloApplication.class.getResource("/ec/edu/esfot/instituto/login-view.fxml"));
+            Scene scene = new Scene(fxmlLoader.load(), 518,422);
             Stage stage = (Stage) origen.getScene().getWindow();
             stage.setScene(scene);
             stage.setTitle("Sistema Académico MS - Inicio de Sesión");
@@ -62,12 +63,13 @@ public class HelloApplication extends Application {
         }
     }
 
+
     @Override
     public void start(Stage primaryStage) throws Exception {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/login-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 420,340);
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/ec/edu/esfot/instituto/login-view.fxml"));
+        Scene scene = new Scene(fxmlLoader.load(), 518,422);
         Stage stage = (Stage) primaryStage;
-        stage.setTitle("Sistema Académico - Inicio de Sesión");
+        stage.setTitle("Sistema Académico MS - Inicio de Sesión");
         stage.setScene(scene);
         stage.setResizable(false);
         stage.show();
