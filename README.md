@@ -91,58 +91,61 @@ Instituto/
 │   └── 20_mysql_no_disponible.png
 ├── diagram/
 │   ├── Diagrama_instituto.png                 <- diagrama de la versión de consola
-│   └── Diagrama_instituto-JavaFx.drawio.png   <- diagrama UML JavaFX 
+│   └── Diagrama_instituto-JavaFx.drawio.png   <- diagrama UML JavaFX
 ├── evidencias/                                <- capturas del taller anterior (consola)
 ├── sql/
 │   └── instituto.sql
 ├── src/
 │   └── main/
 │       ├── java/
-│       │   ├── module-info.java
-│       │   └── ec/edu/esfot/instituto/
-│       │       ├── HelloApplication.java
-│       │       ├── Launcher.java
-│       │       ├── conexiones/
-│       │       │   └── conectorMysql.java
-│       │       ├── modelos/
-│       │       │   ├── Asignatura.java
-│       │       │   ├── Estudiante.java
-│       │       │   ├── Nota.java
-│       │       │   └── Usuario.java
-│       │       ├── dao/
-│       │       │   ├── AsignaturaDAO.java
-│       │       │   ├── EstudianteDAO.java
-│       │       │   ├── NotaDAO.java
-│       │       │   └── UsuarioDAO.java
-│       │       └── controladores/
-│       │           ├── LoginController.java
-│       │           ├── MenuEstudianteController.java
-│       │           ├── MenuProfesorController.java
-│       │           ├── EstudiantesController.java
-│       │           ├── AsignaturasController.java
-│       │           ├── RegistrarNotaController.java
-│       │           └── NotasController.java
+│       │   ├── ec/edu/esfot/instituto/
+│       │   │   ├── conexiones/
+│       │   │   │   └── conectorMysql.java
+│       │   │   ├── controladores/
+│       │   │   │   ├── AsignaturasController.java
+│       │   │   │   ├── EstudiantesController.java
+│       │   │   │   ├── LoginController.java
+│       │   │   │   ├── MenuEstudianteController.java
+│       │   │   │   ├── MenuProfesorController.java
+│       │   │   │   ├── NotasController.java
+│       │   │   │   └── RegistrarNotaController.java
+│       │   │   ├── dao/
+│       │   │   │   ├── AsignaturaDAO.java
+│       │   │   │   ├── EstudianteDAO.java
+│       │   │   │   ├── NotaDAO.java
+│       │   │   │   └── UsuarioDAO.java
+│       │   │   ├── modelos/
+│       │   │   │   ├── Asignatura.java
+│       │   │   │   ├── Estudiante.java
+│       │   │   │   ├── Nota.java
+│       │   │   │   └── Usuario.java
+│       │   │   ├── HelloApplication.java
+│       │   │   └── Launcher.java
+│       │   └── module-info.java
 │       └── resources/ec/edu/esfot/instituto/
-│           ├── login-view.fxml
-│           ├── estudiante-menu-view.fxml
-│           ├── profesor-menu-view.fxml
-│           ├── estudiantes-view.fxml
 │           ├── asignaturas-view.fxml
-│           ├── registrar-nota-view.fxml
-│           └── notas-view.fxml
-├── pom.xml
+│           ├── estudiante-menu-view.fxml
+│           ├── estudiantes-view.fxml
+│           ├── login-view.fxml
+│           ├── notas-view.fxml
+│           ├── profesor-menu-view.fxml
+│           └── registrar-nota-view.fxml
 ├── .gitignore
+├── pom.xml
 └── README.md
+
 ```
 
 ## 3.1 Diagrama de clases
 ## 📐 Arquitectura y Diagrama UML
 
 > El diseño sigue un patrón por capas para separar las responsabilidades:  
-Diagrama [Instituto JavaFX](diagram/Diagrama_instituto-JavaFx.drawio.png) 
+> Diagrama [Instituto JavaFX](diagram/Diagrama_instituto-JavaFx.drawio.png)  
 
-> **Arquitectura por capas:** **Usuario → FXML → Controladores JavaFX → DAO → `conectorMysql` (JDBC) → MySQL**.
-> Los controladores y los DAO utilizan los modelos.
+ **Arquitectura por capas:**   
+> **Usuario → FXML → Controladores JavaFX → DAO → `conectorMysql` (JDBC) → MySQL**.   
+
+- Los controladores y los DAO utilizan los modelos.
 
 ```mermaid
 classDiagram
@@ -663,6 +666,14 @@ mvn javafx:run
 
 ### 7.6 Uso de la aplicación
 
+Al iniciar, se muestra la ventana de **inicio de sesión** con el nombre del instituto, los campos **Usuario** y **Contraseña** y los botones **Ingresar** y **Limpiar**.
+
+1. Escribir el usuario y la contraseña de alguna de las [cuentas de prueba](#8-cuentas-de-prueba) y pulsar **Ingresar**. Si los campos están vacíos o las credenciales son incorrectas, se muestra un mensaje y la aplicación continúa abierta.
+2. El sistema recupera el perfil desde MySQL y abre el menú correspondiente (**estudiante** o **profesor**).
+3. Como **profesor**: en el menú elegir **Estudiantes** y **Asignaturas** para consultar las tablas, **Registrar calificación** para guardar una nota (seleccionar estudiante y asignatura en los `ComboBox`, escribir la nota con punto decimal, ej. `9.5`, y pulsar **Registrar**), **Consultar calificaciones** para ver todas las notas y **Cerrar sesión**.
+4. Como **estudiante**: pulsar **Consultar calificaciones** para ver sus asignaturas y notas, o **Cerrar sesión**.
+5. Al cerrar sesión se vuelve a la ventana de login con los campos limpios y se puede ingresar con otra cuenta. Las pantallas anteriores no son accesibles sin autenticarse de nuevo.
+
 ## 8. Cuentas de prueba
 
 Todas son **ficticias** y solo sirven para pruebas locales.
@@ -716,7 +727,16 @@ Reglas de diseño:
 
 ### Menús
 
+```
+ESTUDIANTE (estudiante-menu-view.fxml)
+[ Consultar calificaciones ]   [ Cerrar sesión ]
+```
 
+```
+PROFESOR (profesor-menu-view.fxml)
+[ Estudiantes ]  [ Asignaturas ]  [ Registrar calificación ]
+[ Consultar calificaciones ]      [ Cerrar sesión ]
+```
 
 ## 10. Resultados de las pruebas
 
@@ -724,14 +744,66 @@ Reglas de diseño:
 
 Resultado esperado para Ana (las notas de los demás estudiantes **no** deben aparecer):
 
+| Asignatura | Calificación |
+|---|:---:|
+| Programación Orientada a Objetos | 9.50 |
+| Base de Datos | 8.75 |
 
 ### Lista de verificación
 
-> Las capturas se guardan en [`capturas/`](capturas/). Cambiar ⬜ por ✔️ al adjuntar cada evidencia.
+> Las capturas se guardan en [`capturas/`](capturas).
+
+| # | Prueba | Resultado esperado | Estado |
+|---|---|---|:---:|
+| 1 | Login estudiante válido | Se abre el menú del estudiante | [✔️ P1](capturas/01_login_estudiante.png) |
+| 2 | Login profesor válido | Se abre el menú del profesor | [✔️ P2](capturas/02_login_profesor.png) |
+| 3 | Credenciales incorrectas | Acceso rechazado con mensaje; la aplicación sigue abierta | [✔️ P3](capturas/03_credenciales_incorrectas.png) |
+| 4 | Campos de login vacíos | Mensaje de validación | [✔️ P4](capturas/04_campos_vacios.png) |
+| 5 | Consultar notas propias | El estudiante ve solo sus notas | [✔️ P5](capturas/05_notas_propias.png) |
+| 6 | Consultar estudiantes | `TableView` con datos de MySQL | [✔️ P6](capturas/06_consulta_estudiantes.png) |
+| 7 | Consultar asignaturas | `TableView` con datos de MySQL | [✔️ P7](capturas/07_consulta_asignaturas.png) |
+| 8 | Registrar nota válida | Registro persistente y mensaje de éxito | [✔️ P8](capturas/08_registro_valido.png) |
+| 9 | Nota negativa | Rechazada con mensaje de error | [✔️ P9](capturas/09_nota_negativa.png) |
+| 10 | Nota superior a 10 | Rechazada con mensaje de error | [✔️ P10](capturas/10_nota_mayor_10.png) |
+| 11 | Texto como nota | Mensaje de validación numérica | [✔️ P11](capturas/11_nota_texto.png) |
+| 12 | Nota duplicada | Rechazada (mismo estudiante y asignatura) | [✔️ P12](capturas/12_nota_duplicada.png) |
+| 13 | Sin estudiante seleccionado | Mensaje de validación | [✔️ P13](capturas/13_sin_estudiante.png) |
+| 14 | Sin asignatura seleccionada | Mensaje de validación | [✔️ P14](capturas/14_sin_asignatura.png) |
+| 15 | Consultar todas las notas | Listado general con nombres (JOIN) | [✔️ P15](capturas/15_consulta_general.png) |
+| 16 | Estudiante intenta operación de profesor | Acceso denegado | [✔️ P16](capturas/16_acceso_denegado.png) |
+| 17 | Cerrar sesión | Regreso al login con campos limpios | [✔️ P17](capturas/17_cerrar_sesion.png) |
+| 18 | Ingresar con otro usuario | Cambio de perfil y de menú | [✔️ P18](capturas/18_otro_usuario.png) |
+| 19 | Reiniciar aplicación | Los datos registrados persisten | [✔️ P19](capturas/19_persistencia.png) |
+| 20 | MySQL no disponible | Error controlado con alerta, sin cierre inesperado | [✔️ P20](capturas/20_mysql_no_disponible.png) |
 
 ## Evidencia
 
-Comportamiento **esperado** en pantalla para cada prueba. Las capturas reales de la ejecución se guardan en la carpeta [`capturas/`](capturas/) (las del taller de consola permanecen en [`evidencias/`](evidencias/)).
+Comportamiento **esperado** en pantalla para cada prueba. 
+Las capturas reales de la ejecución se guardan en la carpeta [`capturas/`](capturas/) 
+(las del taller de consola permanecen en [`evidencias/`](evidencias/)).
+
+| # | Acción en la interfaz | Mensaje o resultado en pantalla |
+|---|---|---|
+| 1 | Usuario `ana` / contraseña `ana123` | Menú del estudiante con bienvenida, nombre y perfil |
+| 2 | Usuario `profesor` / contraseña `profe123` | Menú del profesor con cinco opciones |
+| 3 | Usuario `ana` / contraseña incorrecta | Mensaje `Credenciales incorrectas` |
+| 4 | Pulsar **Ingresar** sin datos | Mensaje `Ingrese usuario y contraseña` |
+| 5 | Estudiante pulsa **Consultar calificaciones** | Tabla solo con las asignaturas y notas de ese estudiante |
+| 6 | Profesor abre **Estudiantes** | Tabla con ID, nombre, apellido, carrera, edad y promedio |
+| 7 | Profesor abre **Asignaturas** | Tabla con ID, nombre y créditos |
+| 8 | Seleccionar estudiante y asignatura, nota `8.5`, **Registrar** | Mensaje de éxito; la nota aparece en la consulta general y en phpMyAdmin |
+| 9 | Nota `-1` | Mensaje `La calificación debe estar entre 0 y 10` |
+| 10 | Nota `11` | Mensaje `La calificación debe estar entre 0 y 10` |
+| 11 | Nota `abc` | Mensaje `Ingrese una calificación numérica` |
+| 12 | Registrar de nuevo el mismo estudiante y asignatura | Mensaje `Ya existe una nota para ese estudiante y asignatura` |
+| 13 | **Registrar** sin elegir estudiante | Mensaje `Seleccione un estudiante` |
+| 14 | **Registrar** sin elegir asignatura | Mensaje `Seleccione una asignatura` |
+| 15 | Profesor abre **Consultar calificaciones** | Tabla con Estudiante, Asignatura y Calificación de todas las notas |
+| 16 | Operación de profesor desde una sesión de estudiante | `Acceso denegado` (rechazado también en el DAO) |
+| 17 | **Cerrar sesión** | Ventana de login con los campos vacíos |
+| 18 | Ingresar con otra cuenta tras cerrar sesión | Se abre el menú del nuevo perfil |
+| 19 | Cerrar la aplicación, abrirla y consultar | Las notas registradas siguen presentes |
+| 20 | Detener MySQL e intentar ingresar | Alerta `No se pudo conectar con la base de datos`; la aplicación sigue abierta |
 
 Verificación de persistencia en MySQL:
 
@@ -752,24 +824,24 @@ Las filas registradas siguen presentes después de cerrar y volver a ejecutar la
 - **Validación en dos capas:** la nota se valida en Java (numérica, finita y `0 ≤ nota ≤ 10`, lo que también rechaza `NaN`) y en MySQL con `CHECK` y `UNIQUE(estudiante_id, asignatura_id)`.
 - **Errores controlados:** los fallos de conexión, datos numéricos, duplicados e integridad referencial se muestran con `Label` o `Alert` sin cerrar la aplicación.
 
->`SHA2` es una **simplificación didáctica**. En un sistema real se debe usar **Argon2id, bcrypt o PBKDF2 con salt**. No utilizar datos ni contraseñas reales.
+>`SHA2` es una **simplificación didáctica**. En un sistema real se debe usar **Argon2id, bcrypt o PBKDF2 con salt**. 
+> No utilizar datos ni contraseñas reales.
 
 ## 12. Solución de problemas
 | Mensaje | Causa probable | Qué revisar |
 |---|---|---|
-| `No suitable driver` | Falta el driver o el módulo no lo declara | Verificar la dependencia `mysql-connector-j` en `pom.xml`, recargar Maven y revisar `module-info.java` (`requires com.mysql.cj`) |
-| `Access denied for user` | Credenciales incorrectas | Revisar `MYSQL_USER` y `MYSQL_PASSWORD` en la configuración de ejecución o en la terminal |
-| `Communications link failure` | Servidor apagado o puerto distinto | Iniciar MySQL (en MySQL Workbench o XAMPP) y comprobar el puerto 3306 |
-| `Unknown database 'instituto'` | Base de datos no creada | Ejecutar `sql/instituto.sql` en **MySQL Workbench** o en **XAMPP (phpMyAdmin)** |
-| `Table 'instituto.usuarios' doesn't exist` | Script SQL no ejecutado | Ejecutar `sql/instituto.sql` en **MySQL Workbench** o en **XAMPP (phpMyAdmin)** |
+| No suitable driver | Falta el driver o el módulo no lo declara | Verificar la dependencia `mysql-connector-j` en `pom.xml`, recargar Maven y revisar `module-info.java` (`requires com.mysql.cj`) |
+| Access denied for user | Credenciales incorrectas | Revisar `MYSQL_USER` y `MYSQL_PASSWORD` en la configuración de ejecución o en la terminal |
+| Communications link failure | Servidor apagado o puerto distinto | Iniciar MySQL (en MySQL Workbench o XAMPP) y comprobar el puerto 3306 |
+| Unknown database 'instituto'| Base de datos no creada | Ejecutar `sql/instituto.sql` en **MySQL Workbench** o en **XAMPP (phpMyAdmin)** |
+| Table 'instituto.usuarios' doesn't exist | Script SQL no ejecutado | Ejecutar `sql/instituto.sql` en **MySQL Workbench** o en **XAMPP (phpMyAdmin)** |
 | Siempre aparece `Credenciales incorrectas` | Cuentas no cargadas o contraseña mal escrita | Verificar `SELECT * FROM usuarios;` y los datos de [cuentas de prueba](#8-cuentas-de-prueba) |
 | Las restricciones `CHECK` no se aplican | MySQL anterior a 8.0.16 | Actualizar a MySQL 8.0.16 o posterior (tanto en Workbench como en XAMPP) |
 | `Error: JavaFX runtime components are missing` | Se ejecutó `HelloApplication` sin el módulo JavaFX | Ejecutar desde `Launcher` o con `mvn javafx:run` |
-| `LoadException: Location is not set` / `javafx.fxml.LoadException` | Ruta o nombre del `.fxml` incorrecto, o recursos sin copiar | Revisar que los `.fxml` estén en `src/main/resources/ec/edu/esfot/instituto/` y ejecutar `mvn clean compile` |
-| `Cannot invoke ... because "this.tabla" is null` | `fx:id` del FXML distinto del atributo `@FXML` del controlador | Comparar los `fx:id` en Scene Builder con los nombres en el controlador |
-| `module ... does not open ... to javafx.fxml` | Paquete de controladores o modelos no abierto en `module-info.java` | Agregar `opens ec.edu.esfot.instituto.controladores to javafx.fxml;` y `opens ec.edu.esfot.instituto.modelos to javafx.base;` |
+
 ---
 > ***Autor:** Melva Suarez*  
 > ***Link repositorio:** [Instituto](https://github.com/MelvaSuarez29/instituto-jdbc-login.git)*   
-> El siguiente proyecto se realizó con fines académicos e implementa autenticación por usuario y contraseña, autorización por perfil (estudiante y profesor) y registro de calificaciones con interfaz gráfica en JavaFX, JDBC y MySQL. No incluye datos ni credenciales reales. El promedio
-> anterior de los estudiantes no se actualiza en este taller.
+> El siguiente proyecto se realizó con fines académicos e implementa autenticación por usuario y contraseña, autorización por perfil (estudiante y profesor) 
+> y registro de calificaciones con interfaz gráfica en JavaFX, JDBC y MySQL. 
+> No incluye datos ni credenciales reales. El promedio anterior de los estudiantes no se actualiza en este taller.

@@ -54,7 +54,7 @@ public class EstudiantesController {
       try{
           List<Estudiante> estudiantes = estudianteDAO.consultarEstudiantes();
           tabla.setItems(FXCollections.observableArrayList(estudiantes));
-          lblMensaje.setText("Estudiantes consultados");
+          lblMensaje.setText("Total: " + estudiantes.size() + " estudiantes");
       }catch(SQLException e){
           lblMensaje.setText("Error consultando estudiantes");
       }
