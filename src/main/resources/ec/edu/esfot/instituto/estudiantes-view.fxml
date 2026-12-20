@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="527.0" prefWidth="771.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ec.edu.esfot.instituto.controladores.EstudiantesController">
+    <children>
+        <HBox prefHeight="62.0" prefWidth="771.0" style="-fx-background-color: linear-gradient(to top, #1f3a5f 0%, #16294a 60%, #0e1c33 100%);">
+            <children>
+                <Label prefHeight="62.0" prefWidth="711.0" text="        Consulta de estudiantes" textAlignment="CENTER" textFill="WHITE">
+                    <font>
+                        <Font name="System Bold" size="22.0" />
+                    </font>
+                </Label>
+            </children>
+        </HBox>
+        <TableView fx:id="tabla" layoutX="30.0" layoutY="85.0" prefHeight="357.0" prefWidth="711.0">
+            <columns>
+                <TableColumn fx:id="colId" prefWidth="67.19997978210449" text="ID" />
+                <TableColumn fx:id="colNombre" prefWidth="143.19998931884766" text="Nombre" />
+                <TableColumn fx:id="colApellido" prefWidth="130.4000244140625" text="Apellido" />
+                <TableColumn fx:id="colCarrera" prefWidth="155.99996948242188" text="Carrera" />
+                <TableColumn fx:id="colEdad" prefWidth="106.39996337890625" text="Edad" />
+                <TableColumn fx:id="colPromedio" prefWidth="108.0" text="Promedio" />
+            </columns>
+        </TableView>
+        <Label fx:id="lblMensaje" layoutX="140.0" layoutY="464.0" prefHeight="28.0" prefWidth="400.0" />
+        <Button layoutX="30.0" layoutY="464.0" mnemonicParsing="false" onAction="#volver" prefHeight="28.0" prefWidth="92.0" style="-fx-background-color: #6b4704;" text="Volver" textFill="WHITE" />
+    </children>
+</Pane>

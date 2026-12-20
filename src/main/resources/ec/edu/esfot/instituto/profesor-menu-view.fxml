@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="540.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ec.edu.esfot.instituto.controladores.MenuProfesorController">
+   <children>
+      <HBox layoutX="-2.0" prefHeight="62.0" prefWidth="542.0" style="-fx-background-color: linear-gradient(to top, #1f3a5f 0%, #16294a 60%, #0e1c33 100%);">
+         <children>
+            <Label prefHeight="74.0" prefWidth="439.0" text="   Menú Profesor" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="22.0" />
+               </font>
+            </Label>
+         </children>
+      </HBox>
+      <Label layoutX="210.0" layoutY="83.0" prefHeight="42.0" prefWidth="137.0" text="Bienvenido" textFill="#694504">
+         <font>
+            <Font name="System Bold" size="24.0" />
+         </font>
+      </Label>
+      <Label fx:id="lblusuario" layoutX="62.0" layoutY="146.0" prefHeight="20.0" prefWidth="385.0" text="Usuario: ">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Label>
+      <Label fx:id="lblperfil" layoutX="63.0" layoutY="180.0" prefHeight="20.0" prefWidth="385.0" text="Perfil: ">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Label>
+      <Button layoutX="97.0" layoutY="229.0" mnemonicParsing="false" onAction="#abrirEstudiantes" prefHeight="25.0" prefWidth="158.0" style="-fx-background-color: #1f3a5f;" text="Estudiantes" textFill="WHITE">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Button>
+      <Button fx:id="asignatura" layoutX="289.0" layoutY="229.0" mnemonicParsing="false" onAction="#abrirAsignaturas" prefHeight="25.0" prefWidth="158.0" style="-fx-background-color: #1f3a5f;" text="Asignaturas" textFill="WHITE">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Button>
+      <Button layoutX="97.0" layoutY="268.0" mnemonicParsing="false" onAction="#abrirRegistrarNota" prefHeight="25.0" prefWidth="158.0" style="-fx-background-color: #1f3a5f;" text="Registrar Calificación" textFill="WHITE">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Button>
+      <Button layoutX="289.0" layoutY="268.0" mnemonicParsing="false" onAction="#abrirNotas" prefHeight="25.0" prefWidth="158.0" style="-fx-background-color: #1f3a5f;" text="Consultar Calificación" textFill="WHITE">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Button>
+      <Button layoutX="94.0" layoutY="315.0" mnemonicParsing="false" onAction="#cerrarSesion" prefHeight="25.0" prefWidth="354.0" text="Cerrar Sesión" textFill="#694504">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Button>
+   </children>
+</Pane>

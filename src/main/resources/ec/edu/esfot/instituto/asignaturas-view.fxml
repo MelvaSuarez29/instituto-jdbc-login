@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="499.0" prefWidth="656.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ec.edu.esfot.instituto.controladores.AsignaturasController">
+    <children>
+        <HBox prefHeight="62.0" prefWidth="656.0" style="-fx-background-color: linear-gradient(to top, #1f3a5f 0%, #16294a 60%, #0e1c33 100%);">
+            <children>
+                <Label prefHeight="62.0" prefWidth="656.0" text="        Consulta de asignaturas" textAlignment="CENTER" textFill="WHITE">
+                    <font>
+                        <Font name="System Bold" size="22.0" />
+                    </font>
+                </Label>
+            </children>
+        </HBox>
+        <TableView fx:id="tabla" layoutX="51.0" layoutY="85.0" prefHeight="344.0" prefWidth="554.0">
+            <columns>
+                <TableColumn fx:id="colId" prefWidth="111.20001220703125" text="ID" />
+                <TableColumn fx:id="colNombre" prefWidth="276.0" text="Nombre" />
+                <TableColumn fx:id="colCreditos" prefWidth="182.39996337890625" text="Créditos" />
+            </columns>
+        </TableView>
+        <Label fx:id="lblMensaje" layoutX="160.0" layoutY="452.0" prefHeight="28.0" prefWidth="400.0" />
+        <Button layoutX="51.0" layoutY="452.0" mnemonicParsing="false" onAction="#volver" prefHeight="28.0" prefWidth="92.0" style="-fx-background-color: #6b4704;" text="Volver" textFill="WHITE" />
+    </children>
+</Pane>

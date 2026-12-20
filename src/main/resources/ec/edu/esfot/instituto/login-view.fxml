@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
+      prefHeight="422.0" prefWidth="518.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ec.edu.esfot.instituto.controladores.LoginController">
+   <children>
+      <HBox prefHeight="66.0" prefWidth="518.0" style="-fx-background-color: linear-gradient(to top, #1f3a5f 0%, #16294a 60%, #0e1c33 100%);">
+         <children>
+            <Label prefHeight="66.0" prefWidth="520.0" text="             Instituto - Sistema académico" textAlignment="CENTER" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="22.0" />
+               </font>
+            </Label>
+         </children>
+      </HBox>
+      <Label layoutX="185.0" layoutY="104.0" prefHeight="35.0" prefWidth="149.0" text="Iniciar Sesión" textAlignment="RIGHT" textFill="#6b4704">
+         <font>
+            <Font name="System Bold" size="23.0" />
+         </font>
+      </Label>
+      <Label layoutX="75.0" layoutY="151.0" prefHeight="25.0" prefWidth="361.0" text="Usuario">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Label>
+      <TextField fx:id="txtUsuario" layoutX="72.0" layoutY="185.0" prefHeight="26.0" prefWidth="361.0" promptText="Ingrese su usuario" />
+      <Label layoutX="75.0" layoutY="233.0" prefHeight="25.0" prefWidth="361.0" text="Contraseña">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Label>
+      <PasswordField fx:id="txtContrasena" layoutX="75.0" layoutY="267.0" prefHeight="26.0" prefWidth="361.0" promptText="Ingrese su contraseña" />
+      <HBox layoutX="129.0" layoutY="326.0" prefHeight="35.0" prefWidth="247.0">
+         <children>
+            <Button mnemonicParsing="false" onAction="#ingresar" prefHeight="39.0" prefWidth="126.0" style="-fx-background-color: #6b4704;" text="Ingresar" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font></Button>
+            <Button layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#limpiar" prefHeight="39.0" prefWidth="126.0" text="Limpiar" textFill="#6b4704">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Button>
+         </children>
+      </HBox>
+      <Label fx:id="lblMensaje" layoutX="75.0" layoutY="375.0" prefHeight="25.0" prefWidth="361.0" textAlignment="CENTER" wrapText="true" />
+   </children>
+</Pane>
