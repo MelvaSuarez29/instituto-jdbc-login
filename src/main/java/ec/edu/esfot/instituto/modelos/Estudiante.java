@@ -52,12 +52,9 @@ public class Estudiante {
 
     @Override
     public String toString() {
-        return "Estudiante" +
-                "id: " + id +
-                ", nombre: " + nombre +
-                ", apellido: " + apellido +
-                ", carrera: " + carrera +
-                ", edad: " + edad +
-                ", promedio: " + promedio;
+        return "ID: " + id +
+                "   Nombre: " + nombre +
+                " " + apellido +
+                "   Carrera: " + carrera;
     }
 }

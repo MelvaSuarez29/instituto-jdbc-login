@@ -4,13 +4,11 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
-      prefHeight="422.0" prefWidth="518.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="ec.edu.esfot.instituto.controladores.LoginController">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="422.0" prefWidth="518.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ec.edu.esfot.instituto.controladores.LoginController">
    <children>
       <HBox prefHeight="66.0" prefWidth="518.0" style="-fx-background-color: linear-gradient(to top, #1f3a5f 0%, #16294a 60%, #0e1c33 100%);">
          <children>
-            <Label prefHeight="66.0" prefWidth="520.0" text="             Instituto - Sistema académico" textAlignment="CENTER" textFill="WHITE">
+            <Label fx:id="lblTitulo" alignment="CENTER" prefHeight="73.0" prefWidth="518.0" text="Instituto - Sistema académico" textAlignment="CENTER" textFill="WHITE">
                <font>
                   <Font name="System Bold" size="22.0" />
                </font>

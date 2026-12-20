@@ -8,7 +8,7 @@
    <children>
       <HBox layoutX="-2.0" prefHeight="62.0" prefWidth="542.0" style="-fx-background-color: linear-gradient(to top, #1f3a5f 0%, #16294a 60%, #0e1c33 100%);">
          <children>
-            <Label prefHeight="74.0" prefWidth="439.0" text="   Menú Profesor" textFill="WHITE">
+            <Label fx:id="lblTitulo" alignment="CENTER" prefHeight="62.0" prefWidth="694.0" text="Menú Profesores" textAlignment="CENTER" textFill="WHITE">
                <font>
                   <Font name="System Bold" size="22.0" />
                </font>

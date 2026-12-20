@@ -7,7 +7,7 @@
 <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="502.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ec.edu.esfot.instituto.controladores.MenuEstudianteController">
    <children>
       <HBox prefHeight="65.0" prefWidth="502.0" style="-fx-background-color: linear-gradient(to top, #1f3a5f 0%, #16294a 60%, #0e1c33 100%);" />
-      <Label layoutX="35.0" layoutY="18.0" prefHeight="17.0" prefWidth="295.0" text="Menú Estudiante" textFill="WHITE">
+      <Label fx:id="lblTitulo" alignment="CENTER" layoutY="2.0" prefHeight="62.0" prefWidth="502.0" text="Menú Estudiante" textAlignment="CENTER" textFill="WHITE">
          <font>
             <Font name="System Bold" size="22.0" />
          </font>

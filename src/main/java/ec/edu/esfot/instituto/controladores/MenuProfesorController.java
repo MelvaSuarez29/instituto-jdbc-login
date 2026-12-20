@@ -64,7 +64,7 @@ public class MenuProfesorController {
         HelloApplication.cambiarEscena(
                 lblusuario,
                 "/ec/edu/esfot/instituto/notas-view.fxml",
-                "Todas las Calificaciones",
+                " Todas las Calificaciones",
                 694, 499
         );
     }

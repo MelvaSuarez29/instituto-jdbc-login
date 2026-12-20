@@ -31,9 +31,8 @@ public class Asignatura {
 
     @Override
     public String toString() {
-        return "Asignatura " +
-                "id: " + id +
-                ", nombre: '" + nombre  +
-                ", creditos: " + creditos;
+        return "ID: " + id +
+                "   Asignatura: " + nombre  +
+                "   Créditos: " + creditos;
     }
 }

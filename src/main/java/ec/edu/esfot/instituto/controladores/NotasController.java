@@ -51,7 +51,7 @@ public class NotasController {
                 lblMensaje.setText("Total: " + lista.size() + " calificaciones");
 
             } else if (HelloApplication.esProfesor()) {
-                lblTitulo.setText("Todas las Calificaciones");
+                lblTitulo.setText("Consulta de calificaciones");
                 colEstudiante.setVisible(true);
                 List<Nota> lista = dao.consultarTodas();
                 tabla.setItems(FXCollections.observableArrayList(lista));

@@ -12,7 +12,7 @@
     <children>
         <HBox prefHeight="62.0" prefWidth="656.0" style="-fx-background-color: linear-gradient(to top, #1f3a5f 0%, #16294a 60%, #0e1c33 100%);">
             <children>
-                <Label prefHeight="62.0" prefWidth="656.0" text="        Consulta de asignaturas" textAlignment="CENTER" textFill="WHITE">
+                <Label fx:id="lblTitulo" alignment="CENTER" prefHeight="62.0" prefWidth="694.0" text="Consulta de Asignaturas" textAlignment="CENTER" textFill="WHITE">
                     <font>
                         <Font name="System Bold" size="22.0" />
                     </font>
